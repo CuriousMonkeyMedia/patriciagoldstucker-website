@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /book
+Allow: /books
+Allow: /events
+Allow: /contact
+Disallow: /admin
+
+Sitemap: https://example.com/sitemap.xml
