@@ -1,9 +1,20 @@
+import { Link } from 'react-router-dom';
+import Navigation from '../components/feature/Navigation';
+import Footer from '../components/feature/Footer';
+
 export default function NotFound() {
-    return (
-      <div className="flex flex-col items-center justify-center h-screen text-center px-4">
-        <h1 className="text-5xl md:text-5xl font-semibold text-gray-100">404</h1>
-        <h1 className="text-2xl md:text-3xl font-semibold mt-6">This page has not been generated</h1>
-        <p className="mt-4 text-xl md:text-2xl text-gray-500">Tell me what you would like on this page</p>
-      </div>
-    );
-  }
+  return (
+    <div className="min-h-screen bg-mist">
+      <Navigation />
+      <main className="container-page py-24 md:py-32">
+        <p className="font-display text-[5rem] leading-none text-wine">404</p>
+        <h1 className="mt-6 text-[2.5rem]">This page has not been generated</h1>
+        <p className="mt-4 text-lg text-brown/70">Tell me what you would like on this page</p>
+        <Link to="/" className="btn-gilt mt-10">
+          Back to home
+        </Link>
+      </main>
+      <Footer />
+    </div>
+  );
+}

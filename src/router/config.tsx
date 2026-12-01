@@ -1,12 +1,11 @@
-import { lazy } from 'react';
-import { RouteObject } from 'react-router-dom';
+import type { RouteObject } from 'react-router-dom';
 
-const HomePage = lazy(() => import('../pages/home/page'));
-const AboutPage = lazy(() => import('../pages/about/page'));
-const BookPage = lazy(() => import('../pages/book/page'));
-const EventsPage = lazy(() => import('../pages/events/page'));
-const ContactPage = lazy(() => import('../pages/contact/page'));
-const NotFoundPage = lazy(() => import('../pages/NotFound'));
+import HomePage from '../pages/home/page';
+import AboutPage from '../pages/about/page';
+import BookPage from '../pages/book/page';
+import EventsPage from '../pages/events/page';
+import ContactPage from '../pages/contact/page';
+import NotFoundPage from '../pages/NotFound';
 
 import BooksPage from '../pages/books/page';
 

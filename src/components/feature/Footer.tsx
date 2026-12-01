@@ -1,114 +1,62 @@
-
 import { Link } from 'react-router-dom';
 import { socialLinks } from '../../data/site';
 
+const quickLinks = [
+  { path: '/', label: 'Home' },
+  { path: '/about', label: 'About' },
+  { path: '/books', label: 'Books' },
+  { path: '/events', label: 'Events' },
+  { path: '/contact', label: 'Contact' },
+];
+
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-br from-amber-100 via-[#E8DCC8] to-amber-200 text-amber-900 py-16 border-t border-amber-300">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div>
-            <h3
-              className="text-3xl font-bold mb-4 bg-gradient-to-r from-amber-900 via-amber-800 to-amber-900 bg-clip-text text-transparent"
-              style={{ fontFamily: '"Bodoni Moda", serif' }}
-            >
-              Patricia Goldstucker
-            </h3>
-            <p
-              className="text-amber-800 leading-relaxed"
-              style={{ fontFamily: '"Lora", serif' }}
-            >
-              Contemporary fiction author crafting stories of resilience, friendship,
-              and transformation from Boston.
-            </p>
-          </div>
+    <footer className="on-dark bg-[#E2D4BC] text-brown">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-[2rem] leading-tight text-brown">Patricia Goldstucker</p>
+          <p className="mt-3 max-w-sm text-brown/80">
+            Contemporary fiction author crafting stories of resilience, friendship,
+            and transformation from Boston.
+          </p>
+        </div>
 
-          <div>
-            <h4
-              className="text-lg font-semibold mb-4 text-amber-900"
-              style={{ fontFamily: '"Bodoni Moda", serif' }}
-            >
-              Quick Links
-            </h4>
-            <ul className="space-y-2" style={{ fontFamily: '"Lora", serif' }}>
-              <li>
-                <Link
-                  to="/"
-                  className="text-amber-800 hover:text-amber-900 transition-colors cursor-pointer inline-block relative group"
-                >
-                  <span>Home</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 group-hover:w-full transition-all duration-300"></span>
+        <div>
+          <h2 className="font-sans text-base font-semibold text-wine">Quick links</h2>
+          <ul className="mt-4 space-y-2">
+            {quickLinks.map((l) => (
+              <li key={l.path}>
+                <Link to={l.path} className="text-brown/80 transition-colors hover:text-brown">
+                  {l.label}
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-amber-800 hover:text-amber-900 transition-colors cursor-pointer inline-block relative group"
-                >
-                  <span>About</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 group-hover:w-full transition-all duration-300"></span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/books"
-                  className="text-amber-800 hover:text-amber-900 transition-colors cursor-pointer inline-block relative group"
-                >
-                  <span>Books</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 group-hover:w-full transition-all duration-300"></span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/events"
-                  className="text-amber-800 hover:text-amber-900 transition-colors cursor-pointer inline-block relative group"
-                >
-                  <span>Events</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 group-hover:w-full transition-all duration-300"></span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-amber-800 hover:text-amber-900 transition-colors cursor-pointer inline-block relative group"
-                >
-                  <span>Contact</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 group-hover:w-full transition-all duration-300"></span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </div>
 
-          <div>
-            <h4
-              className="text-lg font-semibold mb-4 text-amber-900"
-              style={{ fontFamily: '"Bodoni Moda", serif' }}
-            >
-              Connect
-            </h4>
-            <div className="flex space-x-4">
-              {socialLinks.map((link) => (
+        <div>
+          <h2 className="font-sans text-base font-semibold text-wine">Connect</h2>
+          <ul className="mt-4 space-y-2">
+            {socialLinks.map((link) => (
+              <li key={link.name}>
                 <a
-                  key={link.name}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-amber-800 hover:bg-amber-900 hover:scale-110 rounded-full flex items-center justify-center transition-all duration-300 transform cursor-pointer shadow-lg hover:shadow-amber-900/50"
-                  aria-label={link.name}
+                  className="text-brown/80 transition-colors hover:text-brown"
                 >
-                  <i className={`${link.icon} text-amber-50 text-xl w-5 h-5 flex items-center justify-center`}></i>
+                  {link.name}
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
 
-        <div
-          className="border-t border-amber-300 pt-8 text-center text-amber-800"
-          style={{ fontFamily: '"Lora", serif' }}
-        >
-          <p>© {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.</p>
-        </div>
+      <div className="">
+        <p className="container-page py-6 text-sm text-brown/70">
+          © {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.
+        </p>
       </div>
     </footer>
   );
