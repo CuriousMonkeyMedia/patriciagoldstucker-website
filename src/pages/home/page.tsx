@@ -56,10 +56,23 @@ const Home = () => {
         {/* Hero */}
         <section className="on-dark relative overflow-hidden bg-moss text-mist">
           <div className="grid lg:min-h-[calc(90vh_-_72px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="relative h-56 sm:h-72 lg:order-2 lg:h-auto">
+            <div className="relative flex h-[26rem] items-center justify-center sm:h-[30rem] lg:order-2 lg:h-auto">
               <VineBand className="absolute inset-0" />
               {/* Fade the painting into the page: down on mobile, left on desktop */}
               <div className="absolute -inset-px bg-gradient-to-t from-moss via-moss/20 to-transparent lg:bg-gradient-to-r lg:from-moss lg:via-moss/30 lg:to-transparent lg:via-30%" aria-hidden="true" />
+              {/* Portrait, framed in gold in front of the painting */}
+              <figure className="hero-in relative z-10 w-[min(62%,16rem)] sm:w-[min(55%,18rem)] lg:w-[min(70%,22rem)]" style={{ animationDelay: '200ms' }}>
+                <div className="border border-gilt p-2 bg-moss/40">
+                  <img
+                    src="/images/patricia-portrait.webp"
+                    alt="Portrait of author Patricia Goldstucker"
+                    width={735}
+                    height={1200}
+                    className="block aspect-[4/5] w-full object-cover object-top shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
+                    fetchPriority="high"
+                  />
+                </div>
+              </figure>
             </div>
 
             <div className="flex flex-col justify-center px-5 pb-16 pt-6 sm:px-8 lg:order-1 lg:py-24 lg:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] lg:pr-12">
