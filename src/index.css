@@ -278,3 +278,72 @@
   .dots__dot { background: #7A2633; border-color: #7A2633; transform: none; transition: none; }
   .dots__item > p { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Interactive book (home) ---------- */
+.book3d-wrap { --w: min(300px, 42vw); --h: calc(var(--w) * 1.595); }
+.book3d {
+  width: calc(var(--w) * 2);
+  height: var(--h);
+  margin: 0 auto;
+  perspective: 2200px;
+  transform: translateX(calc(var(--w) / -2));       /* closed: centre the cover */
+  transition: transform 900ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+.book3d.is-open { transform: none; }
+.book3d__stack { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.book3d:not(.is-open) .book3d__stack { animation: book-drift 7s ease-in-out infinite; }
+
+.book3d__base,
+.book3d__leaf {
+  position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+}
+.book3d__base { box-shadow: 0 30px 50px -20px rgba(42,33,20,.45), 12px 0 0 -6px #e9e1cf, 14px 0 0 -6px rgba(42,33,20,.15); }
+.book3d__leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1000ms cubic-bezier(0.45, 0, 0.2, 1);
+  cursor: pointer;
+}
+.book3d__leaf.is-turned { transform: rotateY(-180deg); }
+.book3d__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.book3d__face--back { transform: rotateY(180deg); }
+
+/* Cover + page-block thickness on the closed book */
+.book3d__leaf--cover .book3d__face--front {
+  box-shadow: 0 30px 50px -20px rgba(42,33,20,.55), inset 3px 0 6px rgba(0,0,0,.35);
+}
+.book3d__cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book3d:not(.is-open) .book3d__base::after {
+  content: ''; position: absolute; top: 4px; bottom: 4px; right: -7px; width: 7px;
+  background: repeating-linear-gradient(to right, #f3ecdd 0 1px, #ddd2bb 1px 2px);
+  border-radius: 0 2px 2px 0;
+}
+
+/* Paper pages */
+.book3d__paper {
+  position: absolute; inset: 0;
+  background: #FBF7EE;
+  padding: 9% 10% 12%;
+  font-family: 'IM Fell English', Georgia, serif;
+  color: #2A2114;
+  font-size: clamp(10px, calc(var(--w) * 0.047), 14px);
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+}
+.book3d__paper p + p { margin-top: 0.8em; text-indent: 1.4em; }
+.book3d__paper--right { box-shadow: inset 14px 0 18px -14px rgba(42,33,20,.35); }
+.book3d__paper--left  { box-shadow: inset -14px 0 18px -14px rgba(42,33,20,.35); }
+.book3d__chapter { text-align: center; font-size: 1.5em; margin-bottom: 1.2em; }
+.book3d__folio { position: absolute; bottom: 5%; left: 0; right: 0; text-align: center; font-size: .85em; color: rgba(42,33,20,.6); }
+.book3d__titlepage { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.book3d__title { font-size: 2.4em; line-height: 1; }
+.book3d__sub { margin-top: .6em; font-style: italic; }
+.book3d__author { margin-top: 2.5em; letter-spacing: .02em; }
+.book3d__end { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-style: italic; }
+.book3d__end .btn-gilt { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-style: normal; font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .book3d, .book3d__leaf { transition: none; }
+  .book3d:not(.is-open) .book3d__stack { animation: none; }
+}

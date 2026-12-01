@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
-import FloatingBook from '../../components/feature/FloatingBook';
+import OpenBook from '../../components/feature/OpenBook';
 import BuyButtons from '../../components/feature/BuyButtons';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { submitNetlifyForm } from '../../lib/netlifyForm';
@@ -31,6 +31,7 @@ const Home = () => {
     }
   }, []);
 
+  const [bookOpen, setBookOpen] = useState(false);
   const [newsletterStatus, setNewsletterStatus] = useState<'' | 'sending' | 'success' | 'error'>('');
 
   const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -96,15 +97,9 @@ const Home = () => {
 
         {/* Intertwined */}
         <section className="py-20 md:py-28">
-          <div className="container-page grid items-center gap-14 lg:grid-cols-[5fr_6fr] lg:gap-20">
-            <div className="flex justify-center lg:justify-start">
-              <FloatingBook
-                src="/images/intertwined-cover.webp"
-                alt="Intertwined - Latest novel by Patricia Goldstucker"
-                width={662}
-                height={1056}
-                className="w-full max-w-[340px] sm:max-w-[380px]"
-              />
+          <div className={`container-page grid items-center gap-14 lg:gap-20 ${bookOpen ? '' : 'lg:grid-cols-[5fr_6fr]'}`}>
+            <div className="flex justify-center">
+              <OpenBook onOpenChange={setBookOpen} />
             </div>
 
             <div>
