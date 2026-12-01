@@ -348,3 +348,17 @@
   .book3d, .book3d__leaf { transition: none; }
   .book3d:not(.is-open) .book3d__stack { animation: none; }
 }
+
+/* "Powered by Curious Monkey Media": the monkey hops on hover */
+.cmm-credit__monkey { transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cmm-credit:hover .cmm-credit__monkey,
+.cmm-credit:focus-visible .cmm-credit__monkey { animation: monkey-hop 650ms cubic-bezier(0.34, 1.56, 0.64, 1); transform: scale(1.12) rotate(-6deg); }
+@keyframes monkey-hop {
+  0% { transform: none; }
+  40% { transform: translateY(-8px) rotate(-10deg) scale(1.12); }
+  70% { transform: translateY(0) rotate(4deg) scale(1.12); }
+  100% { transform: scale(1.12) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmm-credit:hover .cmm-credit__monkey { animation: none; transform: none; }
+}

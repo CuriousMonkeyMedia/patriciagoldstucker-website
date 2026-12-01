@@ -60,9 +60,9 @@ const Footer = () => {
             href="https://curious-monkeymedia.ca"
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center gap-2 transition-colors hover:text-wine"
+            className="cmm-credit group inline-flex items-center gap-3 text-base font-medium text-brown transition-colors hover:text-wine"
           >
-            <img src="/images/cmm-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-[4px]" />
+            <img src="/images/cmm-logo.webp" alt="" width={44} height={44} className="cmm-credit__monkey h-11 w-11 rounded-md" />
             <span>Powered by Curious Monkey Media</span>
           </a>
         </div>
