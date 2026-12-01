@@ -37,7 +37,8 @@ export default function Motion() {
       (el) =>
         !el.closest('[data-no-reveal]') &&
         // Don't animate an element whose ancestor is already animating.
-        !el.parentElement?.closest('.reveal'),
+        !el.parentElement?.closest('.reveal') &&
+        !el.parentElement?.closest('[data-reveal]'),
     );
     els.forEach((el) => el.classList.add('reveal'));
 
@@ -52,7 +53,8 @@ export default function Motion() {
         if (el.classList.contains('is-visible')) continue;
         const r = el.getBoundingClientRect();
         if (r.top < limit) {
-          el.style.transitionDelay = `${Math.min(batch, 8) * 70}ms`;
+          const custom = el.style.getPropertyValue('--reveal-delay');
+          el.style.transitionDelay = custom || `${Math.min(batch, 8) * 70}ms`;
           el.classList.add('is-visible');
           batch += 1;
         }

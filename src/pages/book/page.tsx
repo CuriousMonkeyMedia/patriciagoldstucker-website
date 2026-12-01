@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import FloatingBook from '../../components/feature/FloatingBook';
 import BuyButtons from '../../components/feature/BuyButtons';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { intertwined } from '../../data/books';
@@ -61,12 +62,12 @@ const BookPage = () => {
               <BuyButtons className="mt-8" onDark />
             </div>
             <div className="flex justify-center lg:justify-end">
-              <img
+              <FloatingBook
                 src="/images/intertwined-cover.webp"
                 alt="Intertwined book cover by Patricia Goldstucker"
                 width={662}
                 height={1056}
-                className="book-shadow w-full max-w-[300px] sm:max-w-[360px]"
+                className="w-full max-w-[300px] sm:max-w-[360px]"
               />
             </div>
           </div>
@@ -175,8 +176,8 @@ const BookPage = () => {
             <h2 className="text-[2.5rem]">Explore more</h2>
             <p className="mt-3 text-brown/70">Continue your journey with Patricia Goldstucker</p>
             <ul className="mt-10 grid divide-y divide-transparent md:grid-cols-3 md:divide-x md:divide-y-0">
-              {explore.map((item) => (
-                <li key={item.to} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              {explore.map((item, i) => (
+                <li data-reveal="left" style={{ ['--reveal-delay' as string]: `${i * 220}ms` }} key={item.to} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <Link to={item.to} className="group block">
                     <h3 className="text-2xl underline decoration-wine decoration-1 underline-offset-[6px] transition-colors group-hover:text-wine-deep">
                       {item.title}

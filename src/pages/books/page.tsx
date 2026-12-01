@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import FloatingBook from '../../components/feature/FloatingBook';
 import BuyButtons from '../../components/feature/BuyButtons';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { intertwined } from '../../data/books';
@@ -47,13 +48,13 @@ const BooksPage = () => {
             <h2 className="font-sans text-base font-medium text-brown/70">Latest release</h2>
             <div className="mt-8 grid items-start gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
               <div className="flex justify-center lg:justify-start">
-                <img
-                  src="/images/intertwined-cover.webp"
+                <FloatingBook
+                src="/images/intertwined-cover.webp"
                   alt="Intertwined book cover by Patricia Goldstucker"
                   width={662}
                   height={1056}
-                  className="book-shadow w-full max-w-[340px] sm:max-w-[400px]"
-                />
+                  className="w-full max-w-[340px] sm:max-w-[400px]"
+              />
               </div>
 
               <div>
@@ -113,8 +114,8 @@ const BooksPage = () => {
           <div className="container-page">
             <h2 className="text-[2.5rem]">Critical acclaim</h2>
             <div className="mt-12 grid divide-y divide-transparent md:grid-cols-3 md:divide-x md:divide-y-0">
-              {acclaim.map((item) => (
-                <div key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              {acclaim.map((item, i) => (
+                <div data-reveal="left" style={{ ['--reveal-delay' as string]: `${i * 220}ms` }} key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <h3 className="text-2xl">{item.title}</h3>
                   <p className="mt-3 text-ink/85">{item.description}</p>
                 </div>

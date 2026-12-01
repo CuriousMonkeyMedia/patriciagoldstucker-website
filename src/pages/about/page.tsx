@@ -77,9 +77,11 @@ const AboutPage = () => {
 
             <div className="mt-20">
               <h3 className="text-[1.75rem]">Sources of inspiration</h3>
-              <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-                {inspirations.map((item) => (
-                  <li key={item.title} className="border-t border-brown/10 pt-4">
+              {/* Connect-the-dots: a line draws through each inspiration as it scrolls into view */}
+              <ul data-reveal="dots" className="dots mt-10 grid gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+                {inspirations.map((item, i) => (
+                  <li key={item.title} className="dots__item" style={{ ['--i' as string]: i }}>
+                    <span className="dots__dot" aria-hidden="true" />
                     <p className="font-display text-xl">{item.title}</p>
                     <p className="mt-1 text-brown/70">{item.subtitle}</p>
                   </li>

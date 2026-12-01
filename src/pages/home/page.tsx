@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import FloatingBook from '../../components/feature/FloatingBook';
 import BuyButtons from '../../components/feature/BuyButtons';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { submitNetlifyForm } from '../../lib/netlifyForm';
@@ -97,12 +98,12 @@ const Home = () => {
         <section className="py-20 md:py-28">
           <div className="container-page grid items-center gap-14 lg:grid-cols-[5fr_6fr] lg:gap-20">
             <div className="flex justify-center lg:justify-start">
-              <img
+              <FloatingBook
                 src="/images/intertwined-cover.webp"
                 alt="Intertwined - Latest novel by Patricia Goldstucker"
                 width={662}
                 height={1056}
-                className="book-shadow w-full max-w-[340px] sm:max-w-[380px]"
+                className="w-full max-w-[340px] sm:max-w-[380px]"
               />
             </div>
 
@@ -131,8 +132,8 @@ const Home = () => {
           <div className="container-page">
             <h2 className="text-[2.5rem]">My writing philosophy</h2>
             <div className="mt-12 grid divide-y divide-transparent md:grid-cols-3 md:divide-x md:divide-y-0">
-              {philosophy.map((item) => (
-                <div key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              {philosophy.map((item, i) => (
+                <div data-reveal="left" style={{ ['--reveal-delay' as string]: `${i * 220}ms` }} key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <h3 className="text-2xl">{item.title}</h3>
                   <p className="mt-3 text-ink/85">{item.text}</p>
                 </div>
