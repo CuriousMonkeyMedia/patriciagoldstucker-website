@@ -35,7 +35,6 @@ export default function Motion() {
 
     const els = Array.from(document.querySelectorAll<HTMLElement>(TARGETS)).filter(
       (el) =>
-        !el.closest('.leaflet-container') &&
         !el.closest('[data-no-reveal]') &&
         // Don't animate an element whose ancestor is already animating.
         !el.parentElement?.closest('.reveal'),

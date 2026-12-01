@@ -138,48 +138,6 @@
   }
 }
 
-/* Leaflet map, restyled to the site palette */
-.leaflet-container {
-  font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Calm the basemap toward the mist/olive palette */
-.journey-map .leaflet-tile-pane {
-  filter: sepia(0.4) saturate(0.55) brightness(0.95);
-}
-
-.journey-map .leaflet-container {
-  background: #EFE7D8;
-}
-
-.leaflet-control-attribution {
-  font-size: 11px;
-}
-
-.leaflet-popup-content-wrapper {
-  background: #EFE7D8;
-  color: #20241B;
-  border: 1px solid #B98B3C;
-  border-radius: 4px;
-  box-shadow: 0 6px 20px rgba(31, 38, 26, 0.18);
-}
-
-.leaflet-popup-tip {
-  background: #B98B3C;
-}
-
-.leaflet-popup-content {
-  margin: 12px 16px;
-}
-
-.leaflet-control-zoom a {
-  color: #4F5631 !important;
-}
-
-.leaflet-control-zoom a:hover {
-  background: #EFE7D8 !important;
-}
-
 /* Words slide down into place as they come into view */
 .reveal {
   opacity: 0;
@@ -206,4 +164,18 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .page-enter { animation: none; }
+}
+
+/* About portrait: soft edges that melt into the beige page */
+.portrait-blend {
+  -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 46%, #000 58%, transparent 100%);
+  animation: portrait-in 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes portrait-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-blend { animation: none; }
 }
