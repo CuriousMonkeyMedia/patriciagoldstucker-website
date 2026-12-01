@@ -53,26 +53,24 @@ const Home = () => {
 
       <main>
         {/* Hero */}
-        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#F0E6D6] text-brown">
-          <div className="grid lg:min-h-[calc(90vh_-_72px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 lg:order-2 lg:overflow-hidden lg:p-0">
+        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#E8DCC8] via-[#F0E6D6] to-[#F5F1E8] text-brown">
+          <div className="grid md:min-h-[calc(90vh_-_72px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 md:order-2 md:overflow-hidden md:p-0">
               {/* Slight crop hides a grey strip along the photo's left edge */}
-              <div className="mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden sm:max-w-sm lg:absolute lg:inset-0 lg:aspect-auto lg:max-w-none">
+              <div className="mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden sm:max-w-sm md:absolute md:inset-0 md:aspect-auto md:max-w-none">
                 <img
                   src="/images/patricia-about.webp"
                   alt="Portrait of author Patricia Goldstucker"
                   width={692}
                   height={1200}
-                  className="h-full w-full origin-top-right scale-[1.04] object-cover object-[50%_20%]"
+                  className="h-full w-full origin-center scale-[1.1] object-cover object-[50%_20%] md:[mask-image:linear-gradient(to_right,transparent,black_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent,black_38%)]"
                   fetchPriority="high"
                 />
               </div>
-              {/* On large screens, fade the photo into the page on its left edge */}
-              <div className="absolute -inset-px hidden bg-gradient-to-r from-honey via-transparent via-25% lg:block" aria-hidden="true" />
             </div>
 
-            <div className="flex flex-col justify-center px-5 pb-16 pt-6 sm:px-8 lg:order-1 lg:py-24 lg:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] lg:pr-12">
-              <h1 className="hero-in text-[clamp(3.5rem,9vw,8rem)] leading-[0.95]">
+            <div className="flex flex-col justify-center px-5 pb-16 pt-6 sm:px-8 md:order-1 md:py-20 md:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] md:pr-10 lg:py-24 lg:pr-12">
+              <h1 className="hero-in text-[clamp(3.5rem,8vw,8rem)] leading-[0.95]">
                 Patricia
                 <br />
                 Goldstucker

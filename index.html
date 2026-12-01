@@ -61,7 +61,7 @@
       </div>
     </div>
     <style>
-      #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F5F1E8,#E8DCC8 50%,#F0E6D6);transition:opacity .7s ease,visibility .7s ease}
+      #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#E8DCC8,#F0E6D6 50%,#F5F1E8);transition:opacity .7s ease,visibility .7s ease}
       #intro.done{opacity:0;visibility:hidden}
       .intro-inner{text-align:center;padding:0 24px}
       .intro-name{margin:0;font-family:"IM Fell English",Georgia,serif;font-size:clamp(2.25rem,7vw,4.5rem);line-height:1;color:#2A2114;opacity:0;animation:introIn .9s ease .15s forwards}
@@ -76,12 +76,14 @@
         var el = document.getElementById('intro');
         var seen = false;
         try { seen = sessionStorage.getItem('pg-intro') === '1'; sessionStorage.setItem('pg-intro', '1'); } catch (e) {}
-        if (seen) { el.remove(); return; }
+        if (seen) { el.remove(); window.__introDone = true; return; }
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var minTime = reduce ? 500 : 1900, start = Date.now(), closed = false;
         function close() {
           if (closed) return; closed = true;
           el.classList.add('done');
+          window.__introDone = true;
+          window.dispatchEvent(new Event('intro:done'));
           setTimeout(function () { el.remove(); }, 800);
         }
         function whenReady() { setTimeout(close, Math.max(0, minTime - (Date.now() - start))); }

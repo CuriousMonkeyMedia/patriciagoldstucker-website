@@ -110,8 +110,7 @@
 /* One orchestrated entrance on the home hero */
 @media (prefers-reduced-motion: no-preference) {
   .hero-in {
-    opacity: 0;
-    animation: hero-in 600ms cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+    /* superseded by .reveal (see below) */
   }
 
   @keyframes hero-in {
@@ -179,4 +178,32 @@
 
 .leaflet-control-zoom a:hover {
   background: #EFE7D8 !important;
+}
+
+/* Words slide down into place as they come into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(-18px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gentle transition when moving to another page */
+.page-enter {
+  animation: page-enter 550ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .page-enter { animation: none; }
 }
