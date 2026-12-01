@@ -53,7 +53,7 @@ const Home = () => {
 
       <main>
         {/* Hero */}
-        <section className="on-dark relative overflow-hidden bg-honey text-brown">
+        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#F0E6D6] text-brown">
           <div className="grid lg:min-h-[calc(90vh_-_72px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 lg:order-2 lg:overflow-hidden lg:p-0">
               {/* Slight crop hides a grey strip along the photo's left edge */}

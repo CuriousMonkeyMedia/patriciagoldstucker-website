@@ -9,7 +9,7 @@ export default {
     extend: {
       colors: {
         moss: '#1F261A',
-        honey: '#D8B25C', // golden yellow for the bars and bands
+        honey: '#E8DCC8', // warm beige for the bars and bands (from the original site)
         wine: '#7A2633',  // hover / accent colour
         brown: '#2A2114', // text on golden yellow
         olive: '#4F5631',

@@ -11,7 +11,7 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="on-dark bg-[#C9A04D] text-brown">
+    <footer className="on-dark bg-[#E2D4BC] text-brown">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="font-display text-[2rem] leading-tight text-brown">Patricia Goldstucker</p>
