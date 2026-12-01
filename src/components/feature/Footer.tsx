@@ -11,22 +11,22 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="on-dark border-t border-white/10 bg-moss text-mist">
+    <footer className="on-dark border-t-4 border-gilt bg-moss text-mist">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-display text-[2rem] leading-tight">Patricia Goldstucker</p>
-          <p className="mt-3 max-w-sm text-storm">
+          <p className="font-display text-[2rem] leading-tight text-[#F1E2B8]">Patricia Goldstucker</p>
+          <p className="mt-3 max-w-sm text-[#D9C8A0]">
             Contemporary fiction author crafting stories of resilience, friendship,
             and transformation from Boston.
           </p>
         </div>
 
         <div>
-          <h2 className="font-sans text-base font-semibold text-mist">Quick links</h2>
+          <h2 className="font-sans text-base font-semibold text-gilt">Quick links</h2>
           <ul className="mt-4 space-y-2">
             {quickLinks.map((l) => (
               <li key={l.path}>
-                <Link to={l.path} className="text-storm transition-colors hover:text-gilt">
+                <Link to={l.path} className="text-[#D9C8A0] transition-colors hover:text-[#F1E2B8]">
                   {l.label}
                 </Link>
               </li>
@@ -35,7 +35,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h2 className="font-sans text-base font-semibold text-mist">Connect</h2>
+          <h2 className="font-sans text-base font-semibold text-gilt">Connect</h2>
           <ul className="mt-4 space-y-2">
             {socialLinks.map((link) => (
               <li key={link.name}>
@@ -43,7 +43,7 @@ const Footer = () => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-storm transition-colors hover:text-gilt"
+                  className="text-[#D9C8A0] transition-colors hover:text-[#F1E2B8]"
                 >
                   {link.name}
                 </a>
@@ -53,8 +53,8 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <p className="container-page py-6 text-sm text-storm">
+      <div className="border-t border-gilt/30">
+        <p className="container-page py-6 text-sm text-[#B9A980]">
           © {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.
         </p>
       </div>
