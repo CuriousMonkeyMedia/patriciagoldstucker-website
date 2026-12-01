@@ -19,7 +19,7 @@ const createGiltIcon = (isActive: boolean) => {
   const size = isActive ? 22 : 14;
   return L.divIcon({
     className: '',
-    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:#B98B3C;border:${isActive ? 4 : 2}px solid ${isActive ? '#1F261A' : '#EFE7D8'};box-shadow:0 1px 4px rgba(31,38,26,0.35);box-sizing:border-box;"></span>`,
+    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:#B98B3C;border:${isActive ? 4 : 2}px solid ${isActive ? '#7A2633' : '#EFE7D8'};box-shadow:0 1px 4px rgba(31,38,26,0.35);box-sizing:border-box;"></span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2 - 2],
@@ -153,8 +153,8 @@ const AboutPage = () => {
             <h2 className="text-[2.5rem]">A life across continents</h2>
 
             <ol className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
-              <li className="border-t border-gilt pt-6">
-                <span className="font-display text-[2.5rem] leading-none text-gilt-deep" aria-hidden="true">1</span>
+              <li className="border-t border-brown/15 pt-6">
+                <span className="font-display text-[2.5rem] leading-none text-wine" aria-hidden="true">1</span>
                 <h3 className="mt-4 text-[1.75rem]">From Montreal to the world</h3>
                 <div className="mt-4 max-w-measure space-y-4 text-ink/90">
                   <p>
@@ -165,8 +165,8 @@ const AboutPage = () => {
                   </p>
                 </div>
               </li>
-              <li className="border-t border-gilt pt-6">
-                <span className="font-display text-[2.5rem] leading-none text-gilt-deep" aria-hidden="true">2</span>
+              <li className="border-t border-brown/15 pt-6">
+                <span className="font-display text-[2.5rem] leading-none text-wine" aria-hidden="true">2</span>
                 <h3 className="mt-4 text-[1.75rem]">Journey to passion</h3>
                 <div className="mt-4 max-w-measure space-y-4 text-ink/90">
                   <p>
@@ -183,9 +183,9 @@ const AboutPage = () => {
               <h3 className="text-[1.75rem]">Sources of inspiration</h3>
               <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                 {inspirations.map((item) => (
-                  <li key={item.title} className="border-t border-gilt/50 pt-4">
+                  <li key={item.title} className="border-t border-brown/10 pt-4">
                     <p className="font-display text-xl">{item.title}</p>
-                    <p className="mt-1 text-olive">{item.subtitle}</p>
+                    <p className="mt-1 text-brown/70">{item.subtitle}</p>
                   </li>
                 ))}
               </ul>
@@ -197,9 +197,9 @@ const AboutPage = () => {
         <section className="py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">A journey across the Americas</h2>
-            <p className="mt-4 text-olive">Click a location to fly to it on the map</p>
+            <p className="mt-4 text-brown/70">Click a location to fly to it on the map</p>
 
-            <div className="journey-map relative isolate z-0 mt-8 h-[320px] w-full overflow-hidden border border-gilt/50 md:h-[460px]">
+            <div className="journey-map relative isolate z-0 mt-8 h-[320px] w-full overflow-hidden border border-brown/10 md:h-[460px]">
               <MapContainer
                 center={[20, -70]}
                 zoom={2}
@@ -228,7 +228,7 @@ const AboutPage = () => {
                     <Popup>
                       <div className="min-w-[140px] text-center">
                         <p className="font-display text-lg leading-tight text-ink" style={{ margin: 0 }}>{loc.city}</p>
-                        <p className="text-xs text-olive" style={{ margin: '2px 0 4px' }}>{loc.country}</p>
+                        <p className="text-xs text-brown/70" style={{ margin: '2px 0 4px' }}>{loc.country}</p>
                         <p className="text-xs text-ink" style={{ margin: 0 }}>{loc.description}</p>
                       </div>
                     </Popup>
@@ -247,11 +247,11 @@ const AboutPage = () => {
                       onClick={() => handleLocationClick(index)}
                       aria-pressed={active}
                       className={`w-full border-t-2 py-3 text-left transition-colors ${
-                        active ? 'border-gilt' : 'border-gilt/50 hover:border-olive'
+                        active ? 'border-wine' : 'border-brown/10 hover:border-wine'
                       }`}
                     >
                       <span className="block font-display text-xl leading-tight">{location.city}</span>
-                      <span className="block text-sm text-olive">{location.country}</span>
+                      <span className="block text-sm text-brown/70">{location.country}</span>
                       {active && <span className="mt-2 block text-sm leading-snug text-ink/85">{location.description}</span>}
                     </button>
                   </li>

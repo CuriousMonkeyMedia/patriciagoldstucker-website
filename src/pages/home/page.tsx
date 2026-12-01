@@ -53,7 +53,7 @@ const Home = () => {
 
       <main>
         {/* Hero */}
-        <section className="on-dark relative overflow-hidden bg-moss text-mist">
+        <section className="on-dark relative overflow-hidden bg-honey text-brown">
           <div className="grid lg:min-h-[calc(90vh_-_72px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 lg:order-2 lg:overflow-hidden lg:p-0">
               {/* Slight crop hides a grey strip along the photo's left edge */}
@@ -68,7 +68,7 @@ const Home = () => {
                 />
               </div>
               {/* On large screens, fade the photo into the page on its left edge */}
-              <div className="absolute -inset-px hidden bg-gradient-to-r from-moss via-transparent via-25% lg:block" aria-hidden="true" />
+              <div className="absolute -inset-px hidden bg-gradient-to-r from-honey via-transparent via-25% lg:block" aria-hidden="true" />
             </div>
 
             <div className="flex flex-col justify-center px-5 pb-16 pt-6 sm:px-8 lg:order-1 lg:py-24 lg:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] lg:pr-12">
@@ -77,10 +77,10 @@ const Home = () => {
                 <br />
                 Goldstucker
               </h1>
-              <p className="hero-in mt-8 text-xl text-mist sm:text-2xl" style={{ animationDelay: '150ms' }}>
+              <p className="hero-in mt-8 text-xl text-brown sm:text-2xl" style={{ animationDelay: '150ms' }}>
                 Contemporary fiction that explores...
               </p>
-              <p className="hero-in mt-3 max-w-md text-storm" style={{ animationDelay: '150ms' }}>
+              <p className="hero-in mt-3 max-w-md text-brown/75" style={{ animationDelay: '150ms' }}>
                 Boston-based author crafting stories of resilience and friendship across cultures.
               </p>
               <div className="hero-in mt-10 flex flex-wrap gap-3" style={{ animationDelay: '300ms' }}>
@@ -132,7 +132,7 @@ const Home = () => {
         <section className="bg-paper py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">My writing philosophy</h2>
-            <div className="mt-12 grid divide-y divide-gilt/50 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="mt-12 grid divide-y divide-transparent md:grid-cols-3 md:divide-x md:divide-y-0">
               {philosophy.map((item) => (
                 <div key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <h3 className="text-2xl">{item.title}</h3>
@@ -144,11 +144,11 @@ const Home = () => {
         </section>
 
         {/* Newsletter */}
-        <section id="newsletter" className="on-dark scroll-mt-24 bg-moss py-20 text-mist md:py-24">
+        <section id="newsletter" className="on-dark scroll-mt-24 bg-honey py-20 text-brown md:py-24">
           <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="text-[2.5rem]">Join my literary journey</h2>
-              <p className="mt-4 max-w-md text-storm">
+              <p className="mt-4 max-w-md text-brown/75">
                 Subscribe to receive updates about new releases, exclusive content, and upcoming events
               </p>
             </div>
@@ -177,8 +177,8 @@ const Home = () => {
                 </button>
               </form>
               <div aria-live="polite">
-                {newsletterStatus === 'success' && <p className="mt-4 text-mist">Thank you for subscribing!</p>}
-                {newsletterStatus === 'error' && <p className="mt-4 text-[#F2B8A9]">Something went wrong. Please try again.</p>}
+                {newsletterStatus === 'success' && <p className="mt-4 text-brown">Thank you for subscribing!</p>}
+                {newsletterStatus === 'error' && <p className="mt-4 text-wine">Something went wrong. Please try again.</p>}
               </div>
             </div>
           </div>

@@ -23,7 +23,7 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-moss/70 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-brown/70 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -31,10 +31,10 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[4px] bg-mist"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-gilt/50 p-6">
+        <div className="flex items-start justify-between gap-4 border-b border-brown/10 p-6">
           <div>
             <h2 id="event-dialog-title" className="text-[2rem]">{event.title}</h2>
-            <p className="mt-2 text-olive">
+            <p className="mt-2 text-brown/70">
               {formatLongDate(event.date)}, {formatTime(event.date)}
             </p>
           </div>
@@ -47,11 +47,11 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
           {event.image_url && <img src={event.image_url} alt={event.title} className="max-h-64 w-full object-cover" />}
           <dl className="grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-olive">Location</dt>
+              <dt className="text-brown/70">Location</dt>
               <dd className="font-medium">{event.location}</dd>
             </div>
             <div>
-              <dt className="text-olive">Ticket price</dt>
+              <dt className="text-brown/70">Ticket price</dt>
               <dd className="font-medium">${event.ticket_price}</dd>
             </div>
           </dl>
@@ -59,14 +59,14 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
             <h3 className="text-xl">About this event</h3>
             <p className="mt-2">{event.description}</p>
           </div>
-          <div className="border-t border-gilt/50 pt-4">
+          <div className="border-t border-brown/10 pt-4">
             <h3 className="text-xl">Availability</h3>
             <p className="mt-2">{event.available_tickets} spots available</p>
-            <p className="text-sm text-olive">Register early to secure your spot!</p>
+            <p className="text-sm text-brown/70">Register early to secure your spot!</p>
           </div>
         </div>
 
-        <div className="border-t border-gilt/50 p-6">
+        <div className="border-t border-brown/10 p-6">
           <Link to={registerHref(event)} className="btn-gilt w-full">
             Register for this event
           </Link>
@@ -103,7 +103,7 @@ export default function EventsPage() {
         <section className="pb-24">
           <div className="container-page">
             {events.length === 0 ? (
-              <div className="border-t border-gilt/50 pt-12">
+              <div className="border-t border-brown/10 pt-12">
                 <h2 className="text-[2.25rem]">No upcoming events</h2>
                 <p className="mt-3 text-lg">Check back soon for new events!</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -116,24 +116,24 @@ export default function EventsPage() {
                 </div>
               </div>
             ) : (
-              <ol className="border-b border-gilt/50">
+              <ol className="border-b border-brown/10">
                 {events.map((event) => {
                   const d = new Date(event.date);
                   return (
-                    <li key={event.id} className="grid gap-x-8 gap-y-4 border-t border-gilt/50 py-8 sm:grid-cols-[6rem_1fr] lg:grid-cols-[6rem_1fr_auto]">
+                    <li key={event.id} className="grid gap-x-8 gap-y-4 border-t border-brown/10 py-8 sm:grid-cols-[6rem_1fr] lg:grid-cols-[6rem_1fr_auto]">
                       <time dateTime={event.date} className="flex items-baseline gap-2 sm:block">
-                        <span className="block font-display text-[3rem] leading-none text-gilt-deep">{d.getDate()}</span>
-                        <span className="block text-olive">
+                        <span className="block font-display text-[3rem] leading-none text-wine">{d.getDate()}</span>
+                        <span className="block text-brown/70">
                           {d.toLocaleDateString('en-US', { month: 'long' })} {d.getFullYear()}
                         </span>
                       </time>
 
                       <div>
                         <h2 className="text-[1.75rem]">{event.title}</h2>
-                        <p className="mt-1 text-olive">
+                        <p className="mt-1 text-brown/70">
                           {formatLongDate(event.date)}, {formatTime(event.date)}
                         </p>
-                        <p className="text-olive">{event.location}</p>
+                        <p className="text-brown/70">{event.location}</p>
                         <p className="mt-4 max-w-measure">{event.description}</p>
                         <p className="mt-3 text-sm">
                           ${event.ticket_price} per ticket. {event.available_tickets} spots available

@@ -46,14 +46,14 @@ const BookPage = () => {
 
       <main>
         {/* Hero */}
-        <section className="on-dark bg-moss py-16 text-mist md:py-24">
+        <section className="on-dark bg-honey py-16 text-brown md:py-24">
           <div className="container-page grid items-center gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
             <div>
               <h1 className="text-[clamp(3.5rem,9vw,7rem)] leading-[0.95]">Intertwined</h1>
-              <p className="mt-6 font-display text-2xl italic text-mist sm:text-3xl">
+              <p className="mt-6 font-display text-2xl italic text-brown sm:text-3xl">
                 A story of sisterhood, resilience, and transformation
               </p>
-              <p className="mt-6 max-w-measure text-lg text-storm">
+              <p className="mt-6 max-w-measure text-lg text-brown/75">
                 Three women. Three continents. One unbreakable bond. Discover how their
                 lives intertwine across cultures, challenges, and the power of chosen
                 family.
@@ -85,7 +85,7 @@ const BookPage = () => {
               <h3 className="mt-12 text-2xl">Central themes</h3>
               <ul className="mt-4 grid max-w-xl gap-x-8 sm:grid-cols-2">
                 {themes.map((theme) => (
-                  <li key={theme} className="border-t border-gilt/50 py-3">
+                  <li key={theme} className="border-t border-brown/10 py-3">
                     {theme}
                   </li>
                 ))}
@@ -102,8 +102,8 @@ const BookPage = () => {
                   ['Language', intertwined.language],
                   ['Reader rating', `${intertwined.reader_rating.toFixed(1)}/5`],
                 ].map(([label, value]) => (
-                  <div key={label as string} className="flex justify-between gap-6 border-t border-gilt/50 py-3 last:border-b">
-                    <dt className="text-olive">{label}</dt>
+                  <div key={label as string} className="flex justify-between gap-6 border-t border-brown/10 py-3 last:border-b">
+                    <dt className="text-brown/70">{label}</dt>
                     <dd className="text-right font-medium">{value}</dd>
                   </div>
                 ))}
@@ -161,7 +161,7 @@ const BookPage = () => {
                     className="aspect-[4/5] w-full object-cover"
                   />
                   <h3 className="mt-6 text-[2.25rem] leading-none">{c.name}</h3>
-                  <p className="mt-2 font-medium text-gilt-deep">{c.role}</p>
+                  <p className="mt-2 font-medium text-wine">{c.role}</p>
                   <p className="mt-3 text-ink/85">{c.text}</p>
                 </article>
               ))}
@@ -170,15 +170,15 @@ const BookPage = () => {
         </section>
 
         {/* Explore more */}
-        <section className="border-t border-gilt/50 py-20 md:py-24">
+        <section className="border-t border-brown/10 py-20 md:py-24">
           <div className="container-page">
             <h2 className="text-[2.5rem]">Explore more</h2>
-            <p className="mt-3 text-olive">Continue your journey with Patricia Goldstucker</p>
-            <ul className="mt-10 grid divide-y divide-gilt/50 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <p className="mt-3 text-brown/70">Continue your journey with Patricia Goldstucker</p>
+            <ul className="mt-10 grid divide-y divide-transparent md:grid-cols-3 md:divide-x md:divide-y-0">
               {explore.map((item) => (
                 <li key={item.to} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <Link to={item.to} className="group block">
-                    <h3 className="text-2xl underline decoration-gilt decoration-1 underline-offset-[6px] transition-colors group-hover:text-gilt-deep">
+                    <h3 className="text-2xl underline decoration-wine decoration-1 underline-offset-[6px] transition-colors group-hover:text-wine-deep">
                       {item.title}
                     </h3>
                     <p className="mt-3 text-ink/85">{item.text}</p>

@@ -159,7 +159,7 @@ const ContactPage = () => {
                     className="field resize-y"
                     placeholder="Share your thoughts, questions, or ideas..."
                   ></textarea>
-                  <p id="message-count" className="mt-1 text-right text-sm text-olive">
+                  <p id="message-count" className="mt-1 text-right text-sm text-brown/70">
                     {formData.message.length}/500 characters
                   </p>
                 </div>
@@ -170,7 +170,7 @@ const ContactPage = () => {
 
                 <div aria-live="polite">
                   {submitStatus === 'success' && (
-                    <p className="border-l-2 border-olive pl-4 text-olive">
+                    <p className="border-l-2 border-brown/30 pl-4 text-brown/70">
                       Thank you! Your message has been sent successfully.
                     </p>
                   )}
@@ -193,11 +193,11 @@ const ContactPage = () => {
                     contact@patriciagoldstucker.com
                   </a>
                 </p>
-                <p className="mt-1 text-sm text-olive">I typically respond within 24-48 hours</p>
+                <p className="mt-1 text-sm text-brown/70">I typically respond within 24-48 hours</p>
               </div>
 
               {socialLinks.length > 0 && (
-                <div className="border-t border-gilt/50 pt-8">
+                <div className="border-t border-brown/10 pt-8">
                   <h3 className="text-2xl">Follow my journey</h3>
                   <ul className="mt-4 space-y-2">
                     {socialLinks.map((link) => (
@@ -211,7 +211,7 @@ const ContactPage = () => {
                 </div>
               )}
 
-              <div className="border-t border-gilt/50 pt-8">
+              <div className="border-t border-brown/10 pt-8">
                 <h3 className="text-2xl">Newsletter</h3>
                 <p className="mt-3">
                   Stay updated with my latest releases, writing insights, and upcoming events.
@@ -229,12 +229,12 @@ const ContactPage = () => {
         <section className="bg-paper py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">Frequently asked questions</h2>
-            <div className="mt-10 max-w-3xl border-b border-gilt/50">
+            <div className="mt-10 max-w-3xl border-b border-brown/10">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group border-t border-gilt/50" open>
+                <details key={faq.question} className="group border-t border-brown/10" open>
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
                     {faq.question}
-                    <span className="mt-1 font-display text-2xl leading-none text-gilt-deep transition-transform group-open:rotate-45" aria-hidden="true">
+                    <span className="mt-1 font-display text-2xl leading-none text-wine transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>

@@ -21,19 +21,24 @@
   }
 
   ::selection {
-    background: #B98B3C;
-    color: #1F261A;
+    background: #7A2633;
+    color: #F6F1E7;
   }
 
   /* Visible keyboard focus: deep gilt on light surfaces, gilt on dark ones */
   :focus-visible {
-    outline: 2px solid var(--focus, #7E5A1E);
+    outline: 2px solid var(--focus, #7A2633);
     outline-offset: 3px;
   }
 
   .on-dark {
-    --focus: #B98B3C;
+    --focus: #7A2633;
   }
+}
+
+::selection {
+  background: #7A2633;
+  color: #F6F1E7;
 }
 
 @layer components {
@@ -46,23 +51,23 @@
   }
 
   .btn-gilt {
-    @apply btn bg-gilt text-moss hover:bg-[#CCA05A];
+    @apply btn bg-wine text-paper hover:bg-[#5E1C27];
   }
 
   .btn-outline-light {
-    @apply btn border border-mist/50 text-mist hover:border-gilt hover:text-gilt;
+    @apply btn border border-brown/60 text-brown hover:border-wine hover:text-wine;
   }
 
   .btn-outline-dark {
-    @apply btn border border-olive text-olive hover:bg-olive hover:text-mist;
+    @apply btn border border-brown/60 text-brown hover:border-wine hover:bg-wine hover:text-paper;
   }
 
   .text-link {
-    @apply underline decoration-gilt decoration-1 underline-offset-4 transition-colors hover:text-gilt-deep;
+    @apply underline decoration-wine/50 decoration-1 underline-offset-4 transition-colors hover:text-wine;
   }
 
   .field {
-    @apply w-full rounded-[4px] border border-olive/40 bg-paper px-4 py-3 text-ink placeholder:text-ink/50 focus:border-olive;
+    @apply w-full rounded-[4px] border border-brown/25 bg-paper px-4 py-3 text-ink placeholder:text-ink/50 focus:border-wine;
   }
 
   /* The only heavy shadow on the site: a printed book sitting on the page */

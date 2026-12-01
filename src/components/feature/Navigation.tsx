@@ -25,9 +25,9 @@ const Navigation = () => {
   const isActive = (path: string) => (path === '/books' ? pathname === '/books' || pathname === '/book' : pathname === path);
 
   return (
-    <header className="on-dark sticky top-0 z-50 border-b border-gilt/60 bg-moss text-mist">
+    <header className="on-dark sticky top-0 z-50 bg-honey text-brown">
       <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Main">
-        <Link to="/" className="font-display text-[1.6rem] leading-none text-mist transition-colors hover:text-gilt">
+        <Link to="/" className="font-display text-[1.6rem] leading-none text-brown transition-colors hover:text-wine">
           Patricia Goldstucker
         </Link>
 
@@ -39,8 +39,8 @@ const Navigation = () => {
                 aria-current={pathname === item.path ? 'page' : undefined}
                 className={`text-[0.975rem] transition-colors ${
                   isActive(item.path)
-                    ? 'text-mist underline decoration-gilt decoration-2 underline-offset-[10px]'
-                    : 'text-mist/75 hover:text-mist'
+                    ? 'text-brown underline decoration-wine decoration-2 underline-offset-[10px]'
+                    : 'text-brown/80 hover:text-wine'
                 }`}
               >
                 {item.label}
@@ -58,14 +58,14 @@ const Navigation = () => {
         >
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
           <span className="relative block h-3.5 w-6" aria-hidden="true">
-            <span className={`absolute left-0 h-px w-6 bg-mist transition-transform ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-            <span className={`absolute left-0 top-1.5 h-px w-6 bg-mist ${open ? 'opacity-0' : ''}`} />
-            <span className={`absolute left-0 h-px w-6 bg-mist transition-transform ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+            <span className={`absolute left-0 h-px w-6 bg-brown transition-transform ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+            <span className={`absolute left-0 top-1.5 h-px w-6 bg-brown ${open ? 'opacity-0' : ''}`} />
+            <span className={`absolute left-0 h-px w-6 bg-brown transition-transform ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
           </span>
         </button>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-gilt/60 md:hidden">
+      <div id="mobile-menu" hidden={!open} className=" md:hidden">
         <ul className="container-page py-3">
           {navItems.map((item) => (
             <li key={item.path}>
@@ -73,7 +73,7 @@ const Navigation = () => {
                 to={item.path}
                 aria-current={pathname === item.path ? 'page' : undefined}
                 className={`block py-3 text-lg ${
-                  isActive(item.path) ? 'text-gilt' : 'text-mist/85 hover:text-mist'
+                  isActive(item.path) ? 'text-wine' : 'text-brown/85 hover:text-wine'
                 }`}
               >
                 {item.label}
