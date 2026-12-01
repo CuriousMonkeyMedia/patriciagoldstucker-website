@@ -184,7 +184,7 @@ const AboutPage = () => {
               <h3 className="text-[1.75rem]">Sources of inspiration</h3>
               <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                 {inspirations.map((item) => (
-                  <li key={item.title} className="border-t border-olive/25 pt-4">
+                  <li key={item.title} className="border-t border-gilt/50 pt-4">
                     <p className="font-display text-xl">{item.title}</p>
                     <p className="mt-1 text-olive">{item.subtitle}</p>
                   </li>
@@ -200,7 +200,7 @@ const AboutPage = () => {
             <h2 className="text-[2.5rem]">A journey across the Americas</h2>
             <p className="mt-4 text-olive">Click a location to fly to it on the map</p>
 
-            <div className="journey-map relative isolate z-0 mt-8 h-[320px] w-full overflow-hidden border border-olive/25 md:h-[460px]">
+            <div className="journey-map relative isolate z-0 mt-8 h-[320px] w-full overflow-hidden border border-gilt/50 md:h-[460px]">
               <MapContainer
                 center={[20, -70]}
                 zoom={2}
@@ -248,7 +248,7 @@ const AboutPage = () => {
                       onClick={() => handleLocationClick(index)}
                       aria-pressed={active}
                       className={`w-full border-t-2 py-3 text-left transition-colors ${
-                        active ? 'border-gilt' : 'border-olive/20 hover:border-olive'
+                        active ? 'border-gilt' : 'border-gilt/50 hover:border-olive'
                       }`}
                     >
                       <span className="block font-display text-xl leading-tight">{location.city}</span>

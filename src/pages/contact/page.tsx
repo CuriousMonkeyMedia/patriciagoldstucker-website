@@ -197,7 +197,7 @@ const ContactPage = () => {
               </div>
 
               {socialLinks.length > 0 && (
-                <div className="border-t border-olive/25 pt-8">
+                <div className="border-t border-gilt/50 pt-8">
                   <h3 className="text-2xl">Follow my journey</h3>
                   <ul className="mt-4 space-y-2">
                     {socialLinks.map((link) => (
@@ -211,7 +211,7 @@ const ContactPage = () => {
                 </div>
               )}
 
-              <div className="border-t border-olive/25 pt-8">
+              <div className="border-t border-gilt/50 pt-8">
                 <h3 className="text-2xl">Newsletter</h3>
                 <p className="mt-3">
                   Stay updated with my latest releases, writing insights, and upcoming events.
@@ -229,9 +229,9 @@ const ContactPage = () => {
         <section className="bg-paper py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">Frequently asked questions</h2>
-            <div className="mt-10 max-w-3xl border-b border-olive/25">
+            <div className="mt-10 max-w-3xl border-b border-gilt/50">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group border-t border-olive/25" open>
+                <details key={faq.question} className="group border-t border-gilt/50" open>
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
                     {faq.question}
                     <span className="mt-1 font-display text-2xl leading-none text-gilt-deep transition-transform group-open:rotate-45" aria-hidden="true">

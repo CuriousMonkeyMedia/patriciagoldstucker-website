@@ -42,7 +42,7 @@ const BooksPage = () => {
         </section>
 
         {/* Featured book */}
-        <section className="border-t border-olive/20 py-16 md:py-24">
+        <section className="border-t border-gilt/50 py-16 md:py-24">
           <div className="container-page">
             <h2 className="font-sans text-base font-medium text-olive">Latest release</h2>
             <div className="mt-8 grid items-start gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
@@ -60,7 +60,7 @@ const BooksPage = () => {
                 <h3 className="text-[3rem] sm:text-[3.5rem]">Intertwined</h3>
                 <p className="mt-2 text-xl text-olive">by Patricia Goldstucker</p>
 
-                <dl className="mt-8 grid max-w-md grid-cols-3 border-y border-olive/20 py-4 text-sm">
+                <dl className="mt-8 grid max-w-md grid-cols-3 border-y border-gilt/50 py-4 text-sm">
                   <div>
                     <dt className="text-olive">Genre</dt>
                     <dd className="mt-1 font-medium">{intertwined.genre}</dd>
@@ -91,7 +91,7 @@ const BooksPage = () => {
                 <h4 className="mt-10 font-display text-2xl">Central themes</h4>
                 <ul className="mt-4 grid max-w-xl gap-x-8 sm:grid-cols-2">
                   {themes.map((theme) => (
-                    <li key={theme} className="border-t border-olive/20 py-3">
+                    <li key={theme} className="border-t border-gilt/50 py-3">
                       {theme}
                     </li>
                   ))}
@@ -112,7 +112,7 @@ const BooksPage = () => {
         <section className="bg-paper py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">Critical acclaim</h2>
-            <div className="mt-12 grid divide-y divide-olive/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="mt-12 grid divide-y divide-gilt/50 md:grid-cols-3 md:divide-x md:divide-y-0">
               {acclaim.map((item) => (
                 <div key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <h3 className="text-2xl">{item.title}</h3>

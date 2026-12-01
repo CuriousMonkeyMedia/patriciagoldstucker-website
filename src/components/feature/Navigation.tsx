@@ -25,7 +25,7 @@ const Navigation = () => {
   const isActive = (path: string) => (path === '/books' ? pathname === '/books' || pathname === '/book' : pathname === path);
 
   return (
-    <header className="on-dark sticky top-0 z-50 border-b border-white/10 bg-moss text-mist">
+    <header className="on-dark sticky top-0 z-50 border-b border-gilt/60 bg-moss text-mist">
       <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Main">
         <Link to="/" className="font-display text-[1.6rem] leading-none text-mist transition-colors hover:text-gilt">
           Patricia Goldstucker
@@ -65,7 +65,7 @@ const Navigation = () => {
         </button>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-white/10 md:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-gilt/60 md:hidden">
         <ul className="container-page py-3">
           {navItems.map((item) => (
             <li key={item.path}>

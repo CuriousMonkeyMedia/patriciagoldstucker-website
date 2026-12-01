@@ -123,7 +123,7 @@ const Home = () => {
         <section className="bg-paper py-20 md:py-28">
           <div className="container-page">
             <h2 className="text-[2.5rem]">My writing philosophy</h2>
-            <div className="mt-12 grid divide-y divide-olive/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="mt-12 grid divide-y divide-gilt/50 md:grid-cols-3 md:divide-x md:divide-y-0">
               {philosophy.map((item) => (
                 <div key={item.title} className="py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <h3 className="text-2xl">{item.title}</h3>

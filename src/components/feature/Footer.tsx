@@ -53,7 +53,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-gilt/30">
+      <div className="border-t border-gilt/60">
         <p className="container-page py-6 text-sm text-[#B9A980]">
           © {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.
         </p>

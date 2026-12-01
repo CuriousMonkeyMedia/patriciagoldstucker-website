@@ -31,7 +31,7 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[4px] bg-mist"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-olive/20 p-6">
+        <div className="flex items-start justify-between gap-4 border-b border-gilt/50 p-6">
           <div>
             <h2 id="event-dialog-title" className="text-[2rem]">{event.title}</h2>
             <p className="mt-2 text-olive">
@@ -59,14 +59,14 @@ function EventDialog({ event, onClose }: { event: Event; onClose: () => void }) 
             <h3 className="text-xl">About this event</h3>
             <p className="mt-2">{event.description}</p>
           </div>
-          <div className="border-t border-olive/20 pt-4">
+          <div className="border-t border-gilt/50 pt-4">
             <h3 className="text-xl">Availability</h3>
             <p className="mt-2">{event.available_tickets} spots available</p>
             <p className="text-sm text-olive">Register early to secure your spot!</p>
           </div>
         </div>
 
-        <div className="border-t border-olive/20 p-6">
+        <div className="border-t border-gilt/50 p-6">
           <Link to={registerHref(event)} className="btn-gilt w-full">
             Register for this event
           </Link>
@@ -103,7 +103,7 @@ export default function EventsPage() {
         <section className="pb-24">
           <div className="container-page">
             {events.length === 0 ? (
-              <div className="border-t border-olive/25 pt-12">
+              <div className="border-t border-gilt/50 pt-12">
                 <h2 className="text-[2.25rem]">No upcoming events</h2>
                 <p className="mt-3 text-lg">Check back soon for new events!</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -116,11 +116,11 @@ export default function EventsPage() {
                 </div>
               </div>
             ) : (
-              <ol className="border-b border-olive/25">
+              <ol className="border-b border-gilt/50">
                 {events.map((event) => {
                   const d = new Date(event.date);
                   return (
-                    <li key={event.id} className="grid gap-x-8 gap-y-4 border-t border-olive/25 py-8 sm:grid-cols-[6rem_1fr] lg:grid-cols-[6rem_1fr_auto]">
+                    <li key={event.id} className="grid gap-x-8 gap-y-4 border-t border-gilt/50 py-8 sm:grid-cols-[6rem_1fr] lg:grid-cols-[6rem_1fr_auto]">
                       <time dateTime={event.date} className="flex items-baseline gap-2 sm:block">
                         <span className="block font-display text-[3rem] leading-none text-gilt-deep">{d.getDate()}</span>
                         <span className="block text-olive">

@@ -85,7 +85,7 @@ const BookPage = () => {
               <h3 className="mt-12 text-2xl">Central themes</h3>
               <ul className="mt-4 grid max-w-xl gap-x-8 sm:grid-cols-2">
                 {themes.map((theme) => (
-                  <li key={theme} className="border-t border-olive/25 py-3">
+                  <li key={theme} className="border-t border-gilt/50 py-3">
                     {theme}
                   </li>
                 ))}
@@ -102,7 +102,7 @@ const BookPage = () => {
                   ['Language', intertwined.language],
                   ['Reader rating', `${intertwined.reader_rating.toFixed(1)}/5`],
                 ].map(([label, value]) => (
-                  <div key={label as string} className="flex justify-between gap-6 border-t border-olive/25 py-3 last:border-b">
+                  <div key={label as string} className="flex justify-between gap-6 border-t border-gilt/50 py-3 last:border-b">
                     <dt className="text-olive">{label}</dt>
                     <dd className="text-right font-medium">{value}</dd>
                   </div>
@@ -170,11 +170,11 @@ const BookPage = () => {
         </section>
 
         {/* Explore more */}
-        <section className="border-t border-olive/20 py-20 md:py-24">
+        <section className="border-t border-gilt/50 py-20 md:py-24">
           <div className="container-page">
             <h2 className="text-[2.5rem]">Explore more</h2>
             <p className="mt-3 text-olive">Continue your journey with Patricia Goldstucker</p>
-            <ul className="mt-10 grid divide-y divide-olive/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <ul className="mt-10 grid divide-y divide-gilt/50 md:grid-cols-3 md:divide-x md:divide-y-0">
               {explore.map((item) => (
                 <li key={item.to} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
                   <Link to={item.to} className="group block">
