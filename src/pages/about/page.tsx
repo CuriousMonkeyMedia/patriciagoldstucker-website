@@ -125,14 +125,13 @@ const AboutPage = () => {
         {/* Portrait + intro */}
         <section className="py-16 md:py-24">
           <div className="container-page grid items-center gap-12 md:grid-cols-[5fr_7fr] lg:gap-20">
-            {/* Slight crop hides a grey strip along the photo's left edge */}
             <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden md:max-w-none">
               <img
-                src="/images/patricia-about.webp"
+                src="/images/patricia-portrait.webp"
                 alt="Portrait of Patricia Goldstucker"
-                width={692}
+                width={735}
                 height={1200}
-                className="h-full w-full origin-top-right scale-[1.04] object-cover object-top"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div>
