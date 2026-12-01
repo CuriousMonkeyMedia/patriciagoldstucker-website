@@ -20,7 +20,7 @@ export interface Event {
 //   description: '...',
 //   date: '2027-03-14T19:00:00-05:00',
 //   location: 'Boston, MA',
-//   image_url: '/images/intertwined-cover.png',
+//   image_url: '/images/intertwined-cover.webp',
 //   ticket_price: 0,
 //   total_tickets: 50,
 //   available_tickets: 50,

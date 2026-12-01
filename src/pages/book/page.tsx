@@ -1,10 +1,13 @@
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import BuyButtons from '../../components/feature/BuyButtons';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { intertwined } from '../../data/books';
 
 const BookPage = () => {
+  usePageMeta('Intertwined: A Novel by Patricia Goldstucker', 'Three women. Three continents. One unbreakable bond. Intertwined follows Anais, Mia and Harper through sisterhood, resilience and transformation.', '/book');
   const [showExcerpt, setShowExcerpt] = useState(false);
   const [readerRating, setReaderRating] = useState<number | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
@@ -154,6 +157,7 @@ const BookPage = () => {
             lives intertwine across cultures, challenges, and the power of chosen
             family.
           </p>
+          <BuyButtons className="mt-8 justify-center" />
         </div>
       </div>
 
@@ -164,7 +168,7 @@ const BookPage = () => {
             <div className="text-center">
               <div className="relative inline-block">
                 <img
-                  src="/images/intertwined-cover.png"
+                  src="/images/intertwined-cover.webp"
                   alt="Intertwined book cover by Patricia Goldstucker"
                   className="w-full max-w-md mx-auto rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-500 cursor-pointer"
                 />
@@ -552,7 +556,7 @@ const BookPage = () => {
         "genre": "Contemporary Fiction",
         "numberOfPages": 368,
         "inLanguage": "en",
-        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg",
         "url": `${import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com"}/book`,
         "publisher": { "@type": "Organization", "name": "Independent Publisher" }
       })}</script>

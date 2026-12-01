@@ -25,7 +25,7 @@ export const books: Book[] = [
     author: 'Patricia Goldstucker',
     description:
       'A powerful story of three women whose lives become beautifully connected through sisterhood, resilience, and transformation.',
-    cover_image_url: '/images/intertwined-cover.png',
+    cover_image_url: '/images/intertwined-cover.webp',
     genre: 'Contemporary Fiction',
     pages: 368,
     published_year: 2024,

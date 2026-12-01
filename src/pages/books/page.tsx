@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import BuyButtons from '../../components/feature/BuyButtons';
 import { Link } from 'react-router-dom';
 import { intertwined } from '../../data/books';
 
 const BooksPage = () => {
+  usePageMeta('Books by Patricia Goldstucker | Intertwined', 'Explore the novels of Patricia Goldstucker, including Intertwined, a contemporary fiction story of three women, sisterhood and resilience.', '/books');
   const [isVisible, setIsVisible] = useState(false);
   const [readerRating, setReaderRating] = useState<number | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
@@ -104,7 +107,7 @@ const BooksPage = () => {
               <div className="text-center scroll-reveal-left">
                 <div className="relative inline-block">
                   <img
-                    src="/images/intertwined-cover.png"
+                    src="/images/intertwined-cover.webp"
                     alt="Intertwined book cover by Patricia Goldstucker"
                     className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-xl sm:rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-500 cursor-pointer"
                   />
@@ -229,6 +232,7 @@ const BooksPage = () => {
                     Read Full Details
                   </Link>
                 </div>
+                <BuyButtons className="mt-4" />
               </div>
             </div>
           </div>
@@ -311,7 +315,7 @@ const BooksPage = () => {
         "name": "Patricia Goldstucker's Literary Collection",
         "description": "Discover Patricia Goldstucker's compelling contemporary fiction that explores the depths of human connection, resilience, and transformation.",
         "url": `${import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com"}/books`,
-        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [{
@@ -324,7 +328,7 @@ const BooksPage = () => {
               "genre": "Contemporary Fiction",
               "numberOfPages": 368,
               "inLanguage": "en",
-              "image": "https://patriciagoldstucker.com/images/intertwined-cover.png"
+              "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg"
             }
           }]
         }

@@ -949,3 +949,14 @@
 @layer utilities {
   /* ... existing code ... */
 }
+/* Blinking cursor that sits right after the typed words (wraps on small screens) */
+.typewriter-cursor {
+  border-right: 2px solid currentColor;
+  padding-right: 2px;
+  animation: cursor-blink 0.75s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { border-right-color: currentColor; }
+  51%, 100% { border-right-color: transparent; }
+}

@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { submitNetlifyForm } from '../../lib/netlifyForm';
+import { socialLinks } from '../../data/site';
 
 const ContactPage = () => {
+  usePageMeta('Contact Patricia Goldstucker | Author', 'Get in touch with author Patricia Goldstucker for book clubs, events, interviews and reader messages.', '/contact');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -245,15 +248,12 @@ const ContactPage = () => {
                   </h3>
                   
                   <div className="grid grid-cols-2 gap-4">
-                    <a href="https://www.instagram.com/authorpatriciagoldstucker" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 p-4 bg-amber-50 rounded-lg hover:bg-amber-100 transition-colors group">
-                      <i className="ri-instagram-line text-2xl text-amber-700 group-hover:text-amber-800 w-8 h-8 flex items-center justify-center"></i>
-                      <span className="text-amber-800 group-hover:text-amber-900 font-medium">Instagram</span>
-                    </a>
-                    
-                    <a href="#" className="flex items-center space-x-3 p-4 bg-amber-50 rounded-lg hover:bg-amber-100 transition-colors group">
-                      <i className="ri-linkedin-fill text-2xl text-amber-700 group-hover:text-amber-800 w-8 h-8 flex items-center justify-center"></i>
-                      <span className="text-amber-800 group-hover:text-amber-900 font-medium">LinkedIn</span>
-                    </a>
+                    {socialLinks.map((link) => (
+                      <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 p-4 bg-amber-50 rounded-lg hover:bg-amber-100 transition-colors group">
+                        <i className={`${link.icon} text-2xl text-amber-700 group-hover:text-amber-800 w-8 h-8 flex items-center justify-center`}></i>
+                        <span className="text-amber-800 group-hover:text-amber-900 font-medium">{link.name}</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
 

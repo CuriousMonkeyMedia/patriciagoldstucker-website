@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 
 import { events as allEvents, type Event } from '../../data/events';
 
 export default function EventsPage() {
+  usePageMeta('Events | Patricia Goldstucker', 'Upcoming readings, signings and events with author Patricia Goldstucker.', '/events');
   const [events, setEvents] = useState<Event[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,6 +90,22 @@ export default function EventsPage() {
                 <p className="text-amber-800" style={{ fontFamily: '"Lora", serif' }}>
                   Check back soon for new events!
                 </p>
+                <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                  <a
+                    href={`/contact?subject=${encodeURIComponent('Invitation: book club or event')}`}
+                    className="bg-amber-700 hover:bg-amber-800 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    style={{ fontFamily: '"Montserrat", sans-serif' }}
+                  >
+                    Invite Patricia to Your Book Club or Event
+                  </a>
+                  <a
+                    href="/#newsletter"
+                    className="px-6 py-3 border-2 border-amber-700 text-amber-900 hover:bg-amber-50 rounded-lg font-semibold transition-all duration-300"
+                    style={{ fontFamily: '"Montserrat", sans-serif' }}
+                  >
+                    Get Event Updates
+                  </a>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-8">

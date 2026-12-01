@@ -1,12 +1,20 @@
 import { useState, useEffect, useRef } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import BuyButtons from '../../components/feature/BuyButtons';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { submitNetlifyForm } from '../../lib/netlifyForm';
 
 const Home = () => {
+  usePageMeta('Patricia Goldstucker | Contemporary Fiction Author of Intertwined', 'Boston-based author Patricia Goldstucker writes contemporary fiction about resilience, sisterhood and friendship across cultures. Discover her novel Intertwined.', '/');
   const [showNewsletter, setShowNewsletter] = useState(false);
+  useEffect(() => {
+    if (window.location.hash === '#newsletter') {
+      setTimeout(() => document.getElementById('newsletter')?.scrollIntoView({ behavior: 'smooth' }), 400);
+    }
+  }, []);
   const [newsletterStatus, setNewsletterStatus] = useState<'' | 'sending' | 'success' | 'error'>('');
 
   const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -230,7 +238,7 @@ const Home = () => {
         <div className="flex absolute inset-0 items-center justify-end">
           <div className="relative w-3/5 h-full portrait-float">
             <img 
-              src="/images/patricia-portrait.png"
+              src="/images/patricia-portrait.webp"
               alt="Patricia Goldstucker"
               className="absolute right-0 top-0 h-full w-auto object-cover object-left portrait-glow"
               style={{
@@ -261,8 +269,8 @@ const Home = () => {
               </span>
             </h1>
             
-            <p className="text-base sm:text-lg md:text-xl lg:text-3xl text-amber-900 mb-6 md:mb-8 leading-relaxed typewriter animate-fade-in-up font-light" style={{ animationDelay: '0.5s', fontFamily: '"Lora", serif' }}>
-              {typewriterText}
+            <p className="text-base sm:text-lg md:text-xl lg:text-3xl text-amber-900 mb-6 md:mb-8 leading-relaxed animate-fade-in-up font-light min-h-[1.75em]" style={{ animationDelay: '0.5s', fontFamily: '"Lora", serif' }}>
+              <span className="typewriter-cursor">{typewriterText}</span>
             </p>
             
             <p className="text-sm sm:text-base md:text-lg text-amber-800 mb-8 md:mb-12 leading-relaxed animate-fade-in-up font-light tracking-wide" style={{ animationDelay: '0.8s', fontFamily: '"Lora", serif' }}>
@@ -320,13 +328,14 @@ const Home = () => {
               >
                 Discover the Story
               </Link>
+              <BuyButtons className="mt-4" />
             </div>
 
             <div className="order-1 lg:order-2">
               <div className="relative group perspective-container">
                 <div className="book-cover-wrapper">
                   <img 
-                    src="/images/intertwined-cover.png"
+                    src="/images/intertwined-cover.webp"
                     alt="Intertwined - Latest novel by Patricia Goldstucker"
                     className="w-full max-w-md mx-auto rounded-2xl shadow-2xl book-float book-glow transition-transform duration-500"
                   />
@@ -444,7 +453,7 @@ const Home = () => {
       </section>
 
       {/* Newsletter CTA */}
-      <section className="py-16 md:py-32 bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#F0E6D6]">
+      <section id="newsletter" className="scroll-mt-24 py-16 md:py-32 bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#F0E6D6]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 relative inline-block" style={{ fontFamily: '"Playfair Display", serif' }}>
             <span className="relative z-10 bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 bg-clip-text text-transparent drop-shadow-lg">
@@ -535,7 +544,7 @@ const Home = () => {
         "name": "Patricia Goldstucker - Author",
         "url": import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com",
         "description": "Contemporary fiction author specializing in multicultural storytelling, sisterhood, and resilience narratives",
-        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg",
         "author": {
           "@type": "Person",
           "name": "Patricia Goldstucker",
@@ -547,7 +556,7 @@ const Home = () => {
           "author": { "@type": "Person", "name": "Patricia Goldstucker" },
           "genre": "Contemporary Fiction",
           "description": "A powerful story of three women connected through sisterhood, resilience, and transformation",
-          "image": "https://patriciagoldstucker.com/images/intertwined-cover.png"
+          "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg"
         }
       }])}</script>
 

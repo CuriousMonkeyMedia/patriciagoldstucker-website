@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 // Fix default marker icons for Leaflet in Vite
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -49,6 +50,7 @@ const FlyToLocation = ({ coords }: { coords: [number, number] | null }) => {
 };
 
 const AboutPage = () => {
+  usePageMeta('About Patricia Goldstucker | Author of Intertwined', 'Meet Patricia Goldstucker, a Boston-based contemporary fiction author whose life across South America, Miami, Washington DC and New York shapes her stories.', '/about');
   const [isVisible, setIsVisible] = useState(false);
   const [activeLocation, setActiveLocation] = useState<number | null>(null);
   const [flyTarget, setFlyTarget] = useState<[number, number] | null>(null);
@@ -130,7 +132,7 @@ const AboutPage = () => {
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="relative w-[700px] sm:w-[800px] md:w-[900px] lg:w-[1000px] h-[600px] sm:h-[700px] md:h-[800px] lg:h-[900px] mt-20">
                   <img
-                    src="/images/patricia-about.png"
+                    src="/images/patricia-about.webp"
                     alt=""
                     className="absolute inset-0 w-full h-full object-cover object-top opacity-8 blur-[1px]"
                     style={{

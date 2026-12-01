@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom';
+import { socialLinks } from '../../data/site';
 
 const Footer = () => {
   return (
@@ -86,29 +87,18 @@ const Footer = () => {
               Connect
             </h4>
             <div className="flex space-x-4">
-              <a
-                href="#"
-                className="w-10 h-10 bg-amber-800 hover:bg-amber-900 hover:scale-110 rounded-full flex items-center justify-center transition-all duration-300 transform cursor-pointer shadow-lg hover:shadow-amber-900/50"
-                aria-label="Facebook"
-              >
-                <i className="ri-facebook-fill text-amber-50 text-xl w-5 h-5 flex items-center justify-center"></i>
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-amber-800 hover:bg-amber-900 hover:scale-110 rounded-full flex items-center justify-center transition-all duration-300 transform cursor-pointer shadow-lg hover:shadow-amber-900/50"
-                aria-label="Twitter"
-              >
-                <i className="ri-twitter-fill text-amber-50 text-xl w-5 h-5 flex items-center justify-center"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/authorpatriciagoldstucker/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 bg-amber-800 hover:bg-amber-900 hover:scale-110 rounded-full flex items-center justify-center transition-all duration-300 transform cursor-pointer shadow-lg hover:shadow-amber-900/50"
-                aria-label="Instagram"
-              >
-                <i className="ri-instagram-line text-amber-50 text-xl w-5 h-5 flex items-center justify-center"></i>
-              </a>
+              {socialLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-amber-800 hover:bg-amber-900 hover:scale-110 rounded-full flex items-center justify-center transition-all duration-300 transform cursor-pointer shadow-lg hover:shadow-amber-900/50"
+                  aria-label={link.name}
+                >
+                  <i className={`${link.icon} text-amber-50 text-xl w-5 h-5 flex items-center justify-center`}></i>
+                </a>
+              ))}
             </div>
           </div>
         </div>
