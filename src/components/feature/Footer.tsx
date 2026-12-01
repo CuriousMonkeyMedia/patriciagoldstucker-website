@@ -54,9 +54,18 @@ const Footer = () => {
       </div>
 
       <div className="">
-        <p className="container-page py-6 text-sm text-brown/70">
-          © {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.
-        </p>
+        <div className="container-page flex flex-col gap-4 py-6 text-sm text-brown/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.</p>
+          <a
+            href="https://curious-monkeymedia.ca"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 transition-colors hover:text-wine"
+          >
+            <img src="/images/cmm-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-[4px]" />
+            <span>Powered by Curious Monkey Media</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
