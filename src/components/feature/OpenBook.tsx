@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { excerptPages, excerptTitle } from '../../data/excerpt';
 
 type Face = React.ReactNode;
 
@@ -25,29 +24,6 @@ export default function OpenBook({ onOpenChange }: { onOpenChange?: (open: boole
       ),
     },
   ];
-  // Pair excerpt pages: front = right page, back = next left page
-  for (let i = 0; i < excerptPages.length; i += 2) {
-    const front = excerptPages[i];
-    const back = excerptPages[i + 1];
-    leaves.push({
-      front: (
-        <Paper side="right">
-          {i === 0 && <p className="book3d__chapter">{excerptTitle}</p>}
-          {front.map((t) => <p key={t}>{t}</p>)}
-          <span className="book3d__folio">{i + 1}</span>
-        </Paper>
-      ),
-      back: back ? (
-        <Paper side="left">
-          {back.map((t) => <p key={t}>{t}</p>)}
-          <span className="book3d__folio">{i + 2}</span>
-        </Paper>
-      ) : (
-        <Paper side="left"><span /></Paper>
-      ),
-    });
-  }
-
   const [turned, setTurned] = useState(0); // how many leaves are turned to the left
   const open = turned > 0;
   const atEnd = turned === leaves.length;
@@ -66,8 +42,10 @@ export default function OpenBook({ onOpenChange }: { onOpenChange?: (open: boole
           <div className="book3d__base">
             <Paper side="right">
               <div className="book3d__end">
-                <p>To be continued in the novel.</p>
-                <Link to="/book" className="btn-gilt mt-4">Discover the story</Link>
+                <p className="book3d__soon">To be released soon</p>
+                <p className="mt-3">Be the first to know when Intertwined is out.</p>
+                <a href="/#newsletter" onClick={(e) => { e.preventDefault(); document.getElementById('newsletter')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn-gilt mt-5">Get notified</a>
+                <Link to="/book" className="mt-4 text-[0.9rem] underline decoration-wine/50 underline-offset-4 hover:text-wine" style={{ fontFamily: "'Hanken Grotesk', system-ui, sans-serif", fontStyle: 'normal' }}>Discover the story</Link>
               </div>
             </Paper>
           </div>
@@ -95,7 +73,7 @@ export default function OpenBook({ onOpenChange }: { onOpenChange?: (open: boole
           <button type="button" className="btn-outline-dark" onClick={() => go(1)}>Open the book</button>
         ) : (
           <>
-            <button type="button" className="btn-outline-dark" onClick={() => go(turned - 1)}>Previous page</button>
+            {turned > 1 && <button type="button" className="btn-outline-dark" onClick={() => go(turned - 1)}>Previous page</button>}
             {!atEnd && <button type="button" className="btn-outline-dark" onClick={() => go(turned + 1)}>Next page</button>}
             <button type="button" className="btn-outline-dark" onClick={() => go(0)}>Close the book</button>
           </>
