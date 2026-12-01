@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import { submitNetlifyForm } from '../../lib/netlifyForm';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +16,9 @@ const ContactPage = () => {
 
   useEffect(() => {
     setIsVisible(true);
+    // Prefill the subject when coming from an event "Register" button (/contact?subject=...)
+    const subject = new URLSearchParams(window.location.search).get('subject');
+    if (subject) setFormData(prev => ({ ...prev, subject }));
   }, []);
 
   const handleInputChange = (e) => {
@@ -31,26 +35,15 @@ const ContactPage = () => {
     setSubmitStatus('');
     
     try {
-      const formBody = new URLSearchParams();
-      formBody.append('name', formData.name);
-      formBody.append('email', formData.email);
-      formBody.append('subject', formData.subject);
-      formBody.append('message', formData.message);
-
-      const response = await fetch('https://readdy.ai/api/form/d6c8hlatehdqnvnpiah0', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: formBody.toString()
+      await submitNetlifyForm('contact', {
+        'bot-field': (e.target.elements['bot-field']?.value) || '',
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
       });
-
-      if (response.ok) {
-        setSubmitStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setSubmitStatus('error');
-      }
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
       setSubmitStatus('error');
     } finally {
@@ -116,7 +109,8 @@ const ContactPage = () => {
                     <div className="w-16 h-1 bg-amber-600 rounded-full"></div>
                   </div>
 
-                  <form id="contact_form" data-readdy-form onSubmit={handleSubmit} className="space-y-6">
+                  <form id="contact_form" name="contact" onSubmit={handleSubmit} className="space-y-6">
+                    <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
                     <div className="input-group">
                       <label htmlFor="name" className="animated-label block text-sm font-medium text-amber-800 mb-2">
                         Full Name

@@ -9,7 +9,6 @@ const ContactPage = lazy(() => import('../pages/contact/page'));
 const NotFoundPage = lazy(() => import('../pages/NotFound'));
 
 import BooksPage from '../pages/books/page';
-import AdminPage from '../pages/admin/page';
 
 const routes: RouteObject[] = [
   {
@@ -35,10 +34,6 @@ const routes: RouteObject[] = [
   {
     path: '/contact',
     element: <ContactPage />,
-  },
-  {
-    path: '/admin',
-    element: <AdminPage />,
   },
   {
     path: '*',

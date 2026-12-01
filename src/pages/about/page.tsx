@@ -130,7 +130,7 @@ const AboutPage = () => {
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="relative w-[700px] sm:w-[800px] md:w-[900px] lg:w-[1000px] h-[600px] sm:h-[700px] md:h-[800px] lg:h-[900px] mt-20">
                   <img
-                    src="https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/c29ebef25dce57a57bcdcbedd3e72566.png"
+                    src="/images/patricia-about.png"
                     alt=""
                     className="absolute inset-0 w-full h-full object-cover object-top opacity-8 blur-[1px]"
                     style={{

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabaseClient';
+import { intertwined } from '../../data/books';
 
 const BooksPage = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -45,21 +45,9 @@ const BooksPage = () => {
     }
   }, [lastUpdated]);
 
-  const fetchLiveStats = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('books')
-        .select('reader_rating, updated_at')
-        .eq('title', 'Intertwined')
-        .maybeSingle();
-
-      if (!error && data) {
-        setReaderRating(data.reader_rating || null);
-        setLastUpdated(data.updated_at || null);
-      }
-    } catch (error) {
-      console.error('Error fetching live stats:', error);
-    }
+  const fetchLiveStats = () => {
+    setReaderRating(intertwined.reader_rating || null);
+    setLastUpdated(intertwined.updated_at || null);
   };
 
   return (
@@ -116,7 +104,7 @@ const BooksPage = () => {
               <div className="text-center scroll-reveal-left">
                 <div className="relative inline-block">
                   <img
-                    src="https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png"
+                    src="/images/intertwined-cover.png"
                     alt="Intertwined book cover by Patricia Goldstucker"
                     className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-xl sm:rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-500 cursor-pointer"
                   />
@@ -323,7 +311,7 @@ const BooksPage = () => {
         "name": "Patricia Goldstucker's Literary Collection",
         "description": "Discover Patricia Goldstucker's compelling contemporary fiction that explores the depths of human connection, resilience, and transformation.",
         "url": `${import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com"}/books`,
-        "image": "https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [{
@@ -336,7 +324,7 @@ const BooksPage = () => {
               "genre": "Contemporary Fiction",
               "numberOfPages": 368,
               "inLanguage": "en",
-              "image": "https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png"
+              "image": "https://patriciagoldstucker.com/images/intertwined-cover.png"
             }
           }]
         }

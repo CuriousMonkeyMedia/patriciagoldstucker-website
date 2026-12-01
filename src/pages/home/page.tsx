@@ -3,9 +3,26 @@ import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { submitNetlifyForm } from '../../lib/netlifyForm';
 
 const Home = () => {
   const [showNewsletter, setShowNewsletter] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<'' | 'sending' | 'success' | 'error'>('');
+
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+    const botField = (form.elements.namedItem('bot-field') as HTMLInputElement | null)?.value || '';
+    setNewsletterStatus('sending');
+    try {
+      await submitNetlifyForm('newsletter', { email, 'bot-field': botField });
+      setNewsletterStatus('success');
+      form.reset();
+    } catch {
+      setNewsletterStatus('error');
+    }
+  };
   const [readerRating, setReaderRating] = useState(4.9);
   const [copiesSold, setCopiesSold] = useState(25247);
   const [typewriterText, setTypewriterText] = useState('');
@@ -213,7 +230,7 @@ const Home = () => {
         <div className="flex absolute inset-0 items-center justify-end">
           <div className="relative w-3/5 h-full portrait-float">
             <img 
-              src="https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/698b9ead1758f42ee57c27d55ac27faf.png"
+              src="/images/patricia-portrait.png"
               alt="Patricia Goldstucker"
               className="absolute right-0 top-0 h-full w-auto object-cover object-left portrait-glow"
               style={{
@@ -309,7 +326,7 @@ const Home = () => {
               <div className="relative group perspective-container">
                 <div className="book-cover-wrapper">
                   <img 
-                    src="https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png"
+                    src="/images/intertwined-cover.png"
                     alt="Intertwined - Latest novel by Patricia Goldstucker"
                     className="w-full max-w-md mx-auto rounded-2xl shadow-2xl book-float book-glow transition-transform duration-500"
                   />
@@ -438,7 +455,8 @@ const Home = () => {
           <p className="text-base sm:text-lg md:text-xl text-amber-800 mb-8 md:mb-12 leading-relaxed" style={{ fontFamily: '"Lora", serif' }}>
             Subscribe to receive updates about new releases, exclusive content, and upcoming events
           </p>
-          <form id="newsletter-form" data-readdy-form className="flex flex-row gap-4 max-w-2xl mx-auto">
+          <form id="newsletter-form" name="newsletter" onSubmit={handleNewsletterSubmit} className="flex flex-row gap-4 max-w-2xl mx-auto">
+            <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
             <input 
               type="email"
               name="email"
@@ -452,9 +470,15 @@ const Home = () => {
               className="bg-amber-700 hover:bg-amber-800 text-white px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap cursor-pointer text-xs sm:text-sm md:text-base"
               style={{ fontFamily: '"Montserrat", sans-serif' }}
             >
-              Subscribe
+              {newsletterStatus === 'sending' ? 'Sending...' : 'Subscribe'}
             </button>
           </form>
+          {newsletterStatus === 'success' && (
+            <p className="mt-4 text-amber-800" style={{ fontFamily: '"Lora", serif' }}>Thank you for subscribing!</p>
+          )}
+          {newsletterStatus === 'error' && (
+            <p className="mt-4 text-red-700" style={{ fontFamily: '"Lora", serif' }}>Something went wrong. Please try again.</p>
+          )}
         </div>
       </section>
 
@@ -511,7 +535,7 @@ const Home = () => {
         "name": "Patricia Goldstucker - Author",
         "url": import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com",
         "description": "Contemporary fiction author specializing in multicultural storytelling, sisterhood, and resilience narratives",
-        "image": "https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
         "author": {
           "@type": "Person",
           "name": "Patricia Goldstucker",
@@ -523,7 +547,7 @@ const Home = () => {
           "author": { "@type": "Person", "name": "Patricia Goldstucker" },
           "genre": "Contemporary Fiction",
           "description": "A powerful story of three women connected through sisterhood, resilience, and transformation",
-          "image": "https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png"
+          "image": "https://patriciagoldstucker.com/images/intertwined-cover.png"
         }
       }])}</script>
 

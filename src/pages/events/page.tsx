@@ -1,25 +1,9 @@
 import { useState, useEffect } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
 
-const supabase = createClient(
-  import.meta.env.VITE_PUBLIC_SUPABASE_URL,
-  import.meta.env.VITE_PUBLIC_SUPABASE_ANON_KEY
-);
 
-interface Event {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  location: string;
-  image_url: string;
-  ticket_price: number;
-  total_tickets: number;
-  available_tickets: number;
-  status: string;
-}
+import { events as allEvents, type Event } from '../../data/events';
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -30,22 +14,13 @@ export default function EventsPage() {
     fetchEvents();
   }, []);
 
-  const fetchEvents = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from('events')
-        .select('*')
-        .eq('status', 'upcoming')
-        .order('date', { ascending: true });
-
-      if (error) throw error;
-      setEvents(data || []);
-    } catch (error) {
-      console.error('Error fetching events:', error);
-    } finally {
-      setLoading(false);
-    }
+  const fetchEvents = () => {
+    setEvents(
+      allEvents
+        .filter((e) => e.status === 'upcoming')
+        .sort((a, b) => a.date.localeCompare(b.date))
+    );
+    setLoading(false);
   };
 
   return (
@@ -191,9 +166,7 @@ export default function EventsPage() {
                           
                           <div className="flex space-x-4">
                             <a
-                              href="https://readdy.ai/api/form/d5mlq7npl7huldvcikl0"
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              href={`/contact?subject=${encodeURIComponent('Event registration: ' + event.title)}`}
                               className="flex-1 bg-amber-700 hover:bg-amber-800 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 cursor-pointer whitespace-nowrap shadow-lg text-center"
                               style={{ fontFamily: '"Montserrat", sans-serif' }}
                             >
@@ -311,9 +284,7 @@ export default function EventsPage() {
               {/* Fixed Footer with CTA */}
               <div className="sticky bottom-0 bg-white border-t border-amber-200 p-6">
                 <a
-                  href="https://readdy.ai/api/form/d5mlq7npl7huldvcikl0"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/contact?subject=${encodeURIComponent('Event registration: ' + selectedEvent.title)}`}
                   className="w-full bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white px-8 py-4 rounded-lg font-bold transition-all duration-300 transform hover:scale-105 cursor-pointer shadow-lg text-center block"
                   style={{ fontFamily: '"Montserrat", sans-serif' }}
                 >

@@ -2,7 +2,7 @@ import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { supabase } from '../../lib/supabaseClient';
+import { intertwined } from '../../data/books';
 
 const BookPage = () => {
   const [showExcerpt, setShowExcerpt] = useState(false);
@@ -73,70 +73,12 @@ const BookPage = () => {
 
   useEffect(() => {
     fetchLiveStats();
+  }, []);
 
-    const channel = supabase
-      .channel('books-changes')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'books',
-          filter: 'title=eq.Intertwined',
-        },
-        (payload) => {
-          console.log('📊 Live update received:', payload);
-          if (payload.new && typeof payload.new === 'object') {
-            const newData = payload
-              .new as {
-              reader_rating?: number | null;
-              updated_at?: string;
-            };
-            if (newData.reader_rating !== undefined) {
-              if (newData.reader_rating !== null && displayRating !== null) {
-                animateNumber(
-                  displayRating,
-                  newData.reader_rating,
-                  setDisplayRating,
-                  1500,
-                  1
-                );
-              } else {
-                setDisplayRating(newData.reader_rating);
-              }
-              setReaderRating(newData.reader_rating);
-            }
-            if (newData.updated_at) {
-              setLastUpdated(newData.updated_at);
-            }
-          }
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [displayRating]);
-
-  const fetchLiveStats = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('books')
-        .select('reader_rating, updated_at')
-        .eq('title', 'Intertwined')
-        .maybeSingle();
-
-      if (!error && data) {
-        setReaderRating(data.reader_rating);
-        setDisplayRating(data.reader_rating);
-        if (data.updated_at) {
-          setLastUpdated(data.updated_at);
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching live stats:', error);
-    }
+  const fetchLiveStats = () => {
+    setReaderRating(intertwined.reader_rating);
+    setDisplayRating(intertwined.reader_rating);
+    setLastUpdated(intertwined.updated_at);
   };
 
 
@@ -222,7 +164,7 @@ const BookPage = () => {
             <div className="text-center">
               <div className="relative inline-block">
                 <img
-                  src="https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png"
+                  src="/images/intertwined-cover.png"
                   alt="Intertwined book cover by Patricia Goldstucker"
                   className="w-full max-w-md mx-auto rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-500 cursor-pointer"
                 />
@@ -424,7 +366,7 @@ const BookPage = () => {
                 </p>
                 <div className="aspect-[5/6] overflow-hidden rounded-xl shadow-md">
                   <img
-                    src="https://storage.helloreaddy.io/project_files/5c55e8bb-6acd-40a8-a0f8-f3118c389867/47986cc8-a755-4b4c-abdc-3780d4194252_compressed_cd3d8af5-271c-4f19-b5a7-8b2ffdef2044.webp"
+                    src="/images/book-photo-1.webp"
                     alt="Mia - The Resilient Survivor"
                     className="w-full h-full object-cover"
                   />
@@ -446,7 +388,7 @@ const BookPage = () => {
                 </p>
                 <div className="aspect-[5/6] overflow-hidden rounded-xl shadow-md">
                   <img
-                    src="https://storage.helloreaddy.io/project_files/5c55e8bb-6acd-40a8-a0f8-f3118c389867/94f257dc-dd7f-46a4-bc68-cb211591dc7b_compressed_ac24ce47-0eef-48fa-af23-e5f90517f105.webp"
+                    src="/images/book-photo-2.webp"
                     alt="Anaïs - The Compassionate Healer"
                     className="w-full h-full object-cover"
                   />
@@ -468,7 +410,7 @@ const BookPage = () => {
                 </p>
                 <div className="aspect-[5/6] overflow-hidden rounded-xl shadow-md">
                   <img
-                    src="https://storage.helloreaddy.io/project_files/5c55e8bb-6acd-40a8-a0f8-f3118c389867/b7314c0f-6a02-4e1d-8abc-32627ad26524_compressed_c034f61c-154b-4204-9185-5c177e60975c.webp"
+                    src="/images/book-photo-3.webp"
                     alt="Harper - The Wandering Spirit"
                     className="w-full h-full object-cover"
                   />
@@ -610,7 +552,7 @@ const BookPage = () => {
         "genre": "Contemporary Fiction",
         "numberOfPages": 368,
         "inLanguage": "en",
-        "image": "https://static.readdy.ai/image/0672a59a189238baa099ac5ddecca9c0/0f225dd02cd5c3fb705ef991d49c4cd7.png",
+        "image": "https://patriciagoldstucker.com/images/intertwined-cover.png",
         "url": `${import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com"}/book`,
         "publisher": { "@type": "Organization", "name": "Independent Publisher" }
       })}</script>
