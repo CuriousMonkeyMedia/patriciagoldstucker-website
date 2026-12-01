@@ -106,7 +106,7 @@ const Home = () => {
               <h2 className="text-[3rem] sm:text-[3.5rem]">Intertwined</h2>
               <div className="mt-6 max-w-measure space-y-5">
                 <p className="text-lg">
-                  A powerful story of three women—Anais, Mia, and Harper—whose lives become beautifully connected through sisterhood, resilience, and transformation.
+                  A powerful story of three women, Anais, Mia, and Harper, whose lives become beautifully connected through sisterhood, resilience, and transformation.
                 </p>
                 <p>
                   Journey with them as they navigate past traumas, discover their true selves, and find unexpected love through the transformative power of friendship.
@@ -183,7 +183,7 @@ const Home = () => {
       <script type="application/ld+json">{JSON.stringify([{
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Patricia Goldstucker - Author",
+        "name": "Patricia Goldstucker, Author",
         "url": import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com",
         "description": "Contemporary fiction author specializing in multicultural storytelling, sisterhood, and resilience narratives",
         "founder": {
@@ -203,7 +203,7 @@ const Home = () => {
       },{
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Patricia Goldstucker - Author",
+        "name": "Patricia Goldstucker, Author",
         "url": import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com",
         "description": "Contemporary fiction author specializing in multicultural storytelling, sisterhood, and resilience narratives",
         "image": "https://patriciagoldstucker.com/images/intertwined-cover-social.jpg",

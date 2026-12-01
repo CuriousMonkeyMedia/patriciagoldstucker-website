@@ -14,21 +14,21 @@ const characters = [
     role: 'The Resilient Survivor',
     text: 'A woman who has endured profound loss and hardship. Her journey is one of survival, strength, and the search for peace after trauma.',
     image: '/images/book-photo-1.webp',
-    alt: 'Mia - The Resilient Survivor',
+    alt: 'Mia, The Resilient Survivor',
   },
   {
     name: 'Anaïs',
     role: 'The Compassionate Healer',
     text: 'A nurturing soul who finds purpose in helping others. Her empathy and wisdom become the glue that binds these three women together.',
     image: '/images/book-photo-2.webp',
-    alt: 'Anaïs - The Compassionate Healer',
+    alt: 'Anaïs, The Compassionate Healer',
   },
   {
     name: 'Harper',
     role: 'The Wandering Spirit',
     text: 'A free spirit searching for belonging. Her journey across continents mirrors her internal quest to find where she truly fits in the world.',
     image: '/images/book-photo-3.webp',
-    alt: 'Harper - The Wandering Spirit',
+    alt: 'Harper, The Wandering Spirit',
   },
 ];
 
@@ -79,7 +79,7 @@ const BookPage = () => {
             <div>
               <h2 className="text-[2.5rem]">About the novel</h2>
               <p className="mt-6 max-w-measure text-xl leading-relaxed">
-                Three women—Anais, Mia, and Harper—discover their lives are powerfully
+                Three women, Anais, Mia, and Harper, discover their lives are powerfully
                 connected as they navigate struggles and find strength in sisterhood.
               </p>
 
@@ -97,7 +97,7 @@ const BookPage = () => {
               <h3 className="text-2xl">Publication details</h3>
               <dl className="mt-4">
                 {[
-                  ['Status', 'Latest Release'],
+                  ['Status', 'Coming soon'],
                   ['Genre', intertwined.genre],
                   ['Pages', intertwined.pages],
                   ['Language', intertwined.language],
@@ -120,7 +120,7 @@ const BookPage = () => {
             <div className="mt-8 max-w-measure space-y-6 text-lg">
               <p>
                 &quot;Intertwined&quot; by Patricia Goldstucker is a gripping novel that showcases the
-                interconnected lives of three single women - Anais, Mia, and Harper - each facing their
+                interconnected lives of three single women, Anais, Mia, and Harper, each facing their
                 unique struggles and aspirations at the forefront of the story. Anais, recently divorced,
                 emerges from a tumultuous marriage that left her deeply scarred by her husband. Mia,
                 fiercely career-oriented, has never married and steers the challenges of balancing

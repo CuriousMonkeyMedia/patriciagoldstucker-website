@@ -12,7 +12,7 @@ function Paper({ children, side }: { children: Face; side: 'left' | 'right' }) {
 export default function OpenBook({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
   const leaves: { front: Face; back: Face }[] = [
     {
-      front: <img src="/images/intertwined-cover.webp" alt="Intertwined by Patricia Goldstucker — click to open" className="book3d__cover-img" width={662} height={1056} />,
+      front: <img src="/images/intertwined-cover.webp" alt="Intertwined by Patricia Goldstucker. Click to open" className="book3d__cover-img" width={662} height={1056} />,
       back: (
         <Paper side="left">
           <div className="book3d__titlepage">

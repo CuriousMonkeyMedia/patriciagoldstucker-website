@@ -163,7 +163,7 @@ export default function EventsPage() {
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
         "@type": "EventSeries",
-        "name": "Patricia Goldstucker - Author Events",
+        "name": "Patricia Goldstucker, Author Events",
         "description": "Join Patricia Goldstucker for book readings, signings, and literary events.",
         "url": `${import.meta.env.VITE_SITE_URL || "https://patriciagoldstucker.com"}/events`,
         "organizer": {

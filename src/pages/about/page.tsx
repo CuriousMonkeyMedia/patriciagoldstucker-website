@@ -54,7 +54,7 @@ const AboutPage = () => {
                 <h3 className="mt-4 text-[1.75rem]">From Montreal to the world</h3>
                 <div className="mt-4 max-w-measure space-y-4 text-ink/90">
                   <p>
-                    Born in <strong className="font-semibold text-ink">Montreal</strong>, where her love of novels began at an early age. Her life unfolded across <strong className="font-semibold text-ink">South America, Miami, Washington DC, New York, and now Boston</strong> — each place leaving its imprint on the way she sees the world.
+                    Born in <strong className="font-semibold text-ink">Montreal</strong>, where her love of novels began at an early age. Her life unfolded across <strong className="font-semibold text-ink">South America, Miami, Washington DC, New York, and now Boston</strong>, each place leaving its imprint on the way she sees the world.
                   </p>
                   <p>
                     A true world traveler, fluent in <strong className="font-semibold text-ink">five languages</strong>, fascinated by different cultures and the richness they bring to life.

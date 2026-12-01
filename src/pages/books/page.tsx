@@ -78,7 +78,7 @@ const BooksPage = () => {
 
                 <p className="mt-8 max-w-measure text-lg">
                   Three women. Three journeys. One unbreakable bond. A gripping novel that showcases the interconnected lives of
-                  Anais, Mia, and Harper—three single women facing unique struggles who discover the transformative power of
+                  Anais, Mia, and Harper, three single women facing unique struggles who discover the transformative power of
                   sisterhood and unwavering support.
                 </p>
 
