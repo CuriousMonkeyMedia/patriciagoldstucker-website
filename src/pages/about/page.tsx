@@ -131,7 +131,7 @@ const AboutPage = () => {
                 alt="Portrait of Patricia Goldstucker"
                 width={735}
                 height={1200}
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full origin-right scale-[1.03] object-cover object-top"
               />
             </div>
             <div>

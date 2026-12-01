@@ -55,9 +55,9 @@ const Home = () => {
         {/* Hero */}
         <section className="on-dark relative overflow-hidden bg-moss text-mist">
           <div className="grid lg:min-h-[calc(90vh_-_72px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="relative px-5 pt-10 sm:px-8 lg:order-2 lg:overflow-hidden lg:p-0">
+            <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 lg:order-2 lg:overflow-hidden lg:p-0">
               {/* Slight crop hides a grey strip along the photo's left edge */}
-              <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto lg:max-w-none">
+              <div className="mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden sm:max-w-sm lg:absolute lg:inset-0 lg:aspect-auto lg:max-w-none">
                 <img
                   src="/images/patricia-about.webp"
                   alt="Portrait of author Patricia Goldstucker"
