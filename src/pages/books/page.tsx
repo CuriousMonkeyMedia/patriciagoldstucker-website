@@ -61,17 +61,11 @@ const BooksPage = () => {
                 <h3 className="text-[3rem] sm:text-[3.5rem]">Intertwined</h3>
                 <p className="mt-2 text-xl text-brown/70">by Patricia Goldstucker</p>
 
-                <dl className="mt-8 grid max-w-xl grid-cols-2 overflow-hidden rounded-[4px] bg-paper sm:w-fit sm:grid-cols-[auto_auto]">
-                  {[
-                    ['Genre', intertwined.genre],
-                    ['Pages', intertwined.pages],
-                  ].map(([label, value]) => (
-                    <div key={label} className="flex flex-col-reverse justify-end border-l-2 border-amber-700 px-5 py-5 first:col-span-2 sm:first:col-span-1">
-                      <dt className="mt-1 text-sm text-brown/80">{label}</dt>
-                      <dd className="whitespace-nowrap font-display text-2xl leading-tight text-brown">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="mt-4 text-lg text-amber-800">
+                  {intertwined.genre}
+                  <span aria-hidden="true" className="mx-3 text-amber-600">·</span>
+                  {intertwined.pages} pages
+                </p>
 
                 <p className="mt-8 max-w-measure text-lg">
                   Three women. Three journeys. One unbreakable bond. A gripping novel that showcases the interconnected lives of
