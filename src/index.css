@@ -16,29 +16,29 @@
   }
 
   h1, h2, h3 {
-    @apply font-display font-normal;
+    @apply font-display font-normal text-brown;
     line-height: 1.1;
   }
 
   ::selection {
-    background: #7A2633;
-    color: #F6F1E7;
+    background: #92400E;
+    color: #F5F1E8;
   }
 
   /* Visible keyboard focus: deep gilt on light surfaces, gilt on dark ones */
   :focus-visible {
-    outline: 2px solid var(--focus, #7A2633);
+    outline: 2px solid var(--focus, #92400E);
     outline-offset: 3px;
   }
 
   .on-dark {
-    --focus: #7A2633;
+    --focus: #92400E;
   }
 }
 
 ::selection {
-  background: #7A2633;
-  color: #F6F1E7;
+  background: #92400E;
+  color: #F5F1E8;
 }
 
 @layer components {
@@ -51,15 +51,15 @@
   }
 
   .btn-gilt {
-    @apply btn bg-wine text-paper hover:bg-[#5E1C27];
+    @apply btn bg-amber-700 text-white hover:bg-amber-800 active:bg-amber-800;
   }
 
   .btn-outline-light {
-    @apply btn border border-brown/60 text-brown hover:border-wine hover:text-wine;
+    @apply btn border border-brown/60 text-brown hover:border-wine hover:text-wine active:border-wine active:text-wine;
   }
 
   .btn-outline-dark {
-    @apply btn border border-brown/60 text-brown hover:border-wine hover:bg-wine hover:text-paper;
+    @apply btn border border-brown/60 text-brown hover:border-wine hover:bg-wine hover:text-paper active:border-wine active:bg-wine active:text-paper;
   }
 
   .text-link {
@@ -166,11 +166,28 @@
   .page-enter { animation: none; }
 }
 
-/* About portrait: sharp photo whose left and bottom edges melt into the beige page */
-.portrait-blend {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, #000 78%, transparent 100%);
+/* Home hero photo: melts into the page on the left (phone: also at the bottom, under the name) */
+.hero-blend {
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.12) 4%, rgba(0,0,0,.45) 12%, rgba(0,0,0,.82) 21%, #000 30%), linear-gradient(to bottom, #000 62%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.12) 4%, rgba(0,0,0,.45) 12%, rgba(0,0,0,.82) 21%, #000 30%), linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 768px) {
+  .hero-blend {
+    -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.12) 4%, rgba(0,0,0,.45) 12%, rgba(0,0,0,.82) 21%, #000 30%);
+    mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.12) 4%, rgba(0,0,0,.45) 12%, rgba(0,0,0,.82) 21%, #000 30%);
+  }
+}
+
+/* Warm the black-and-white photo so it sits in the cream and amber palette */
+.hero-photo { filter: sepia(0.35) brightness(1.03) contrast(0.96); }
+
+/* About portrait: bleeds off the top and right; long eased fades on the left and bottom */
+.portrait-blend {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 3%, rgba(0,0,0,.55) 8%, rgba(0,0,0,.9) 13%, #000 18%), linear-gradient(to bottom, #000 66%, rgba(0,0,0,.85) 74%, rgba(0,0,0,.45) 84%, rgba(0,0,0,.12) 91%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 3%, rgba(0,0,0,.55) 8%, rgba(0,0,0,.9) 13%, #000 18%), linear-gradient(to bottom, #000 66%, rgba(0,0,0,.85) 74%, rgba(0,0,0,.45) 84%, rgba(0,0,0,.12) 91%, transparent 96%);
   mask-composite: intersect;
   animation: portrait-in 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
@@ -229,10 +246,10 @@
   top: 0.75rem;
   bottom: 2.9rem;
   width: 1px;
-  background: rgba(42, 33, 20, 0.15);
+  background: rgba(120, 53, 15, 0.15);
 }
 .dots::after {
-  background: #7A2633;
+  background: #92400E;
   transform-origin: top;
   transform: scaleY(0);
   transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1);
@@ -245,8 +262,8 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #EFE7D8;
-  border: 1.5px solid rgba(42, 33, 20, 0.35);
+  background: #F5F1E8;
+  border: 1.5px solid rgba(120, 53, 15, 0.35);
   transform: scale(0.6);
   transition: background 300ms ease, border-color 300ms ease, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
   transition-delay: calc(var(--i) * 400ms + 200ms);
@@ -270,12 +287,12 @@
 /* Once visible: the line draws and the dots connect one by one */
 .dots.reveal { opacity: 1; transform: none; }
 .dots.is-visible::after { transform: none; }
-.dots.is-visible .dots__dot { background: #7A2633; border-color: #7A2633; transform: scale(1); }
+.dots.is-visible .dots__dot { background: #92400E; border-color: #92400E; transform: scale(1); }
 .dots.is-visible .dots__item > p { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .dots::after { transform: none !important; transition: none; }
-  .dots__dot { background: #7A2633; border-color: #7A2633; transform: none; transition: none; }
+  .dots__dot { background: #92400E; border-color: #92400E; transform: none; transition: none; }
   .dots__item > p { opacity: 1; transform: none; transition: none; }
 }
 
@@ -297,7 +314,7 @@
 .book3d__leaf {
   position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
 }
-.book3d__base { box-shadow: 0 30px 50px -20px rgba(42,33,20,.45), 12px 0 0 -6px #e9e1cf, 14px 0 0 -6px rgba(42,33,20,.15); }
+.book3d__base { box-shadow: 0 30px 50px -20px rgba(44,24,16,.45), 12px 0 0 -6px #e9e1cf, 14px 0 0 -6px rgba(44,24,16,.15); }
 .book3d__leaf {
   transform-origin: left center;
   transform-style: preserve-3d;
@@ -310,7 +327,7 @@
 
 /* Cover + page-block thickness on the closed book */
 .book3d__leaf--cover .book3d__face--front {
-  box-shadow: 0 30px 50px -20px rgba(42,33,20,.55), inset 3px 0 6px rgba(0,0,0,.35);
+  box-shadow: 0 30px 50px -20px rgba(44,24,16,.55), inset 3px 0 6px rgba(0,0,0,.35);
 }
 .book3d__cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .book3d:not(.is-open) .book3d__base::after {
@@ -325,17 +342,17 @@
   background: #FBF7EE;
   padding: 9% 10% 12%;
   font-family: 'IM Fell English', Georgia, serif;
-  color: #2A2114;
+  color: #2C1810;
   font-size: clamp(10px, calc(var(--w) * 0.047), 14px);
   line-height: 1.55;
   text-align: justify;
   hyphens: auto;
 }
 .book3d__paper p + p { margin-top: 0.8em; text-indent: 1.4em; }
-.book3d__paper--right { box-shadow: inset 14px 0 18px -14px rgba(42,33,20,.35); }
-.book3d__paper--left  { box-shadow: inset -14px 0 18px -14px rgba(42,33,20,.35); }
+.book3d__paper--right { box-shadow: inset 14px 0 18px -14px rgba(44,24,16,.35); }
+.book3d__paper--left  { box-shadow: inset -14px 0 18px -14px rgba(44,24,16,.35); }
 .book3d__chapter { text-align: center; font-size: 1.5em; margin-bottom: 1.2em; }
-.book3d__folio { position: absolute; bottom: 5%; left: 0; right: 0; text-align: center; font-size: .85em; color: rgba(42,33,20,.6); }
+.book3d__folio { position: absolute; bottom: 5%; left: 0; right: 0; text-align: center; font-size: .85em; color: rgba(44,24,16,.6); }
 .book3d__titlepage { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .book3d__title { font-size: 2.4em; line-height: 1; }
 .book3d__sub { margin-top: .6em; font-style: italic; }
@@ -349,16 +366,41 @@
   .book3d:not(.is-open) .book3d__stack { animation: none; }
 }
 
-/* "Powered by Curious Monkey Media": the monkey hops on hover */
-.cmm-credit__monkey { transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-.cmm-credit:hover .cmm-credit__monkey,
-.cmm-credit:focus-visible .cmm-credit__monkey { animation: monkey-hop 650ms cubic-bezier(0.34, 1.56, 0.64, 1); transform: scale(1.12) rotate(-6deg); }
 @keyframes monkey-hop {
   0% { transform: none; }
   40% { transform: translateY(-8px) rotate(-10deg) scale(1.12); }
   70% { transform: translateY(0) rotate(4deg) scale(1.12); }
   100% { transform: scale(1.12) rotate(-6deg); }
 }
+
+/* Journey map: zones light up when a place is chosen (no zoom) */
+.journey-zone { transition: opacity 400ms ease; }
+.journey-map svg {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, transparent 0%, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, transparent 0%, #000 9%);
+  mask-composite: intersect;
+}
+
+/* Floating Curious Monkey Media badge */
+.cmm-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 18px 7px 8px; border-radius: 10px;
+  background: #1B1B14; color: #DDD9C8;
+  font-size: 1rem; font-weight: 700; line-height: 1.2;
+  box-shadow: 0 6px 20px rgba(44, 24, 16, 0.2);
+  animation: cmm-bob 4s ease-in-out infinite;
+  transition: color 200ms ease;
+}
+.cmm-float img { width: 42px; height: 42px; border-radius: 6px; }
+.cmm-float:hover, .cmm-float:active { color: #F4D35E; }
+.cmm-float.is-hopping img, .cmm-float:hover img { animation: monkey-hop 650ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes cmm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (max-width: 767px) {
+  .cmm-float { right: 12px; bottom: 12px; padding: 5px 12px 5px 6px; font-size: 0.8125rem; gap: 8px; }
+  .cmm-float img { width: 32px; height: 32px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cmm-credit:hover .cmm-credit__monkey { animation: none; transform: none; }
+  .cmm-float, .cmm-float.is-hopping img, .cmm-float:hover img { animation: none; }
 }

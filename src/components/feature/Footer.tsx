@@ -11,7 +11,7 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="on-dark bg-[#E2D4BC] text-brown">
+    <footer className="on-dark bg-gradient-to-br from-amber-100 via-[#E8DCC8] to-amber-200 text-brown">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="font-display text-[2rem] leading-tight text-brown">Patricia Goldstucker</p>
@@ -54,17 +54,8 @@ const Footer = () => {
       </div>
 
       <div className="">
-        <div className="container-page flex flex-col gap-4 py-6 text-sm text-brown/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page pb-24 pt-6 text-sm text-brown/70">
           <p>© {new Date().getFullYear()} Patricia Goldstucker. All rights reserved.</p>
-          <a
-            href="https://curious-monkeymedia.ca"
-            target="_blank"
-            rel="noopener"
-            className="cmm-credit group inline-flex items-center gap-3 text-base font-medium text-brown transition-colors hover:text-wine"
-          >
-            <img src="/images/cmm-logo.webp" alt="" width={44} height={44} className="cmm-credit__monkey h-11 w-11 rounded-md" />
-            <span>Powered by Curious Monkey Media</span>
-          </a>
         </div>
       </div>
     </footer>

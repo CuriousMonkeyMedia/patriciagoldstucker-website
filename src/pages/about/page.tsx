@@ -1,5 +1,6 @@
 import Navigation from '../../components/feature/Navigation';
 import Footer from '../../components/feature/Footer';
+import JourneyMap from '../../components/feature/JourneyMap';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 const inspirations = [
@@ -18,9 +19,9 @@ const AboutPage = () => {
 
       <main>
         {/* Portrait + intro */}
-        <section className="py-16 md:py-24">
-          <div className="container-page grid items-center gap-10 md:grid-cols-[7fr_6fr] lg:gap-16">
-            <div className="order-2 md:order-1">
+        <section className="relative overflow-hidden">
+          <div className="grid md:min-h-[max(38rem,calc(90vh_-_72px))] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="relative order-2 -mt-12 flex flex-col justify-center px-5 pb-16 sm:px-8 md:order-1 md:mt-0 md:py-20 md:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] md:pr-10">
               <h1 className="text-[clamp(3rem,7vw,4.5rem)] leading-[0.95]">
                 Patricia
                 <br />
@@ -30,15 +31,17 @@ const AboutPage = () => {
                 Born in Montreal, shaped by the world. A lifelong reader who became a writer.
               </p>
             </div>
-            {/* Portrait fades softly into the page instead of sitting in a box */}
-            <div className="portrait-blend order-1 mx-auto aspect-[4/5] w-full max-w-[420px] md:order-2 md:max-w-none" data-no-reveal>
+            {/* Portrait runs off the top and right of the screen and melts into the page on the other sides */}
+            <div className="relative order-1 md:order-2" data-no-reveal>
+              <div className="portrait-blend aspect-[4/5] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-full md:w-auto md:max-w-full">
               <img
                 src="/images/patricia-portrait.webp"
                 alt="Portrait of Patricia Goldstucker"
                 width={735}
                 height={1200}
-                className="h-full w-full origin-center scale-[1.06] object-cover object-top"
-              />
+                className="h-full w-full origin-top scale-[1.06] object-cover object-top"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -76,14 +79,14 @@ const AboutPage = () => {
             </ol>
 
             <div className="mt-20">
-              <h3 className="text-[1.75rem]">Sources of inspiration</h3>
+              <h3 className="text-[1.75rem]">Sources of Inspiration</h3>
               {/* Connect-the-dots: a line draws through each inspiration as it scrolls into view */}
               <ul data-reveal="dots" className="dots mt-10 grid gap-y-10 lg:grid-cols-4 lg:gap-x-10">
                 {inspirations.map((item, i) => (
                   <li key={item.title} className="dots__item" style={{ ['--i' as string]: i }}>
                     <span className="dots__dot" aria-hidden="true" />
                     <p className="font-display text-xl">{item.title}</p>
-                    <p className="mt-1 text-brown/70">{item.subtitle}</p>
+                    <p className="mt-1 italic text-amber-700">{item.subtitle}</p>
                   </li>
                 ))}
               </ul>
@@ -91,6 +94,15 @@ const AboutPage = () => {
           </div>
         </section>
 
+        {/* Places that shaped her, as colour zones */}
+        <section className="py-20 md:py-28">
+          <div className="container-page">
+            <h2 className="text-[2.5rem]">A Journey Across the Americas</h2>
+            <div className="mt-12">
+              <JourneyMap />
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Schema.org JSON-LD */}

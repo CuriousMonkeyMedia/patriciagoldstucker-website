@@ -10,17 +10,17 @@ export default {
       colors: {
         moss: '#1F261A',
         honey: '#E8DCC8', // warm beige for the bars and bands (from the original site)
-        wine: '#7A2633',  // hover / accent colour
-        brown: '#2A2114', // text on golden yellow
+        wine: '#92400E',  // amber accent (original site)
+        brown: '#78350F', // amber-brown headings and text (original site)
         olive: '#4F5631',
         gilt: {
           DEFAULT: '#B98B3C',
           deep: '#7E5A1E',
         },
         storm: '#8E9A9B',
-        mist: '#EFE7D8',
-        paper: '#F6F1E7',
-        ink: '#20241B',
+        mist: '#F0E6D6',
+        paper: '#F5F1E8',
+        ink: '#2C1810',
       },
       fontFamily: {
         display: ['"IM Fell English"', 'Georgia', 'serif'],

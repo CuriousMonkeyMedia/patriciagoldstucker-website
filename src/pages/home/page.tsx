@@ -55,27 +55,27 @@ const Home = () => {
 
       <main>
         {/* Hero */}
-        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#E8DCC8] via-[#F0E6D6] to-[#F5F1E8] text-brown">
-          <div className="grid md:min-h-[calc(90vh_-_72px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="relative px-5 pt-8 sm:px-8 sm:pt-10 md:order-2 md:overflow-hidden md:p-0">
+        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#F0E6D6] text-brown">
+          <div className="grid md:min-h-[max(38rem,calc(90vh_-_72px))] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div className="relative overflow-hidden md:order-2">
               {/* Slight crop hides a grey strip along the photo's left edge */}
-              <div className="mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden sm:max-w-sm md:absolute md:inset-0 md:aspect-auto md:max-w-none">
+              <div className="hero-blend ml-auto aspect-[4/5] w-[88%] overflow-hidden sm:w-[70%] md:absolute md:inset-y-0 md:right-0 md:h-full md:w-auto md:max-w-full">
                 <img
                   src="/images/patricia-about.webp"
                   alt="Portrait of author Patricia Goldstucker"
                   width={692}
                   height={1200}
-                  className="h-full w-full origin-center scale-[1.1] object-cover object-[50%_20%] md:[mask-image:linear-gradient(to_right,transparent,black_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent,black_38%)]"
+                  className="hero-photo h-full w-full origin-top translate-x-[2%] scale-[1.14] object-cover object-top"
                   fetchPriority="high"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col justify-center px-5 pb-16 pt-6 sm:px-8 md:order-1 md:py-20 md:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] md:pr-10 lg:py-24 lg:pr-12">
-              <h1 className="hero-in text-[clamp(3.5rem,8vw,8rem)] leading-[0.95]">
+            <div className="relative -mt-16 flex flex-col justify-center px-5 pb-16 sm:px-8 md:order-1 md:mt-0 md:py-20 md:pl-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] md:pr-10 lg:py-24 lg:pr-12">
+              <h1 className="hero-in text-ink text-[clamp(3.5rem,8vw,8rem)] leading-[0.95]">
                 Patricia
                 <br />
-                Goldstucker
+                <span className="bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 bg-clip-text pb-[0.12em] text-transparent">Goldstucker</span>
               </h1>
               <p className="hero-in mt-8 text-xl text-brown sm:text-2xl" style={{ animationDelay: '150ms' }}>
                 Contemporary fiction that explores...

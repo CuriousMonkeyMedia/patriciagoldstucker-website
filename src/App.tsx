@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { AppRoutes } from './router';
 import Motion from './components/feature/Motion';
+import CmmFloat from './components/feature/CmmFloat';
 import { I18nextProvider } from 'react-i18next';
 import i18n from './i18n';
 
@@ -23,6 +24,7 @@ function App() {
         <Suspense fallback={null}>
           <AppRoutes />
         </Suspense>
+        <CmmFloat />
       </BrowserRouter>
     </I18nextProvider>
   );

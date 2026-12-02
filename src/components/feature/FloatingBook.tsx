@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 
-// The book cover drifts gently and tilts a little toward the mouse (desktop only).
+// The book cover drifts gently and tilts a little toward the mouse or finger.
 export default function FloatingBook({ className = '', ...img }: React.ImgHTMLAttributes<HTMLImageElement>) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -19,7 +19,7 @@ export default function FloatingBook({ className = '', ...img }: React.ImgHTMLAt
   };
 
   return (
-    <div ref={ref} className="book-tilt" onMouseMove={onMove} onMouseLeave={onLeave} data-no-reveal>
+    <div ref={ref} className="book-tilt" onPointerDown={onMove} onPointerMove={onMove} onPointerUp={(e) => e.pointerType !== 'mouse' && onLeave()} onPointerCancel={onLeave} onPointerLeave={onLeave} data-no-reveal>
       <div className="book-float">
         <img {...img} className={`book-shadow ${className}`} />
       </div>

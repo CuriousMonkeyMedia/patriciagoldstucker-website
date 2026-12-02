@@ -101,7 +101,6 @@ const BookPage = () => {
                   ['Genre', intertwined.genre],
                   ['Pages', intertwined.pages],
                   ['Language', intertwined.language],
-                  ['Reader rating', `${intertwined.reader_rating.toFixed(1)}/5`],
                 ].map(([label, value]) => (
                   <div key={label as string} className="flex justify-between gap-6 border-t border-brown/10 py-3 last:border-b">
                     <dt className="text-brown/70">{label}</dt>

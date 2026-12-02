@@ -8,7 +8,6 @@ export interface Book {
   genre: string | null;
   pages: number | null;
   published_year: number | null;
-  reader_rating: number;
   total_reviews: number;
   copies_sold: number;
   language: string;
@@ -29,7 +28,6 @@ export const books: Book[] = [
     genre: 'Contemporary Fiction',
     pages: 368,
     published_year: 2024,
-    reader_rating: 4.9,
     total_reviews: 2847,
     copies_sold: 25247,
     language: 'English',
