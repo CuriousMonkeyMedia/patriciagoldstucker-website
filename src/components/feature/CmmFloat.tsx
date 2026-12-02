@@ -9,7 +9,7 @@ export default function CmmFloat() {
       aria-label="Powered by Curious Monkey Media"
       className="cmm-float"
     >
-      <img src="/images/cmm-logo.webp" alt="" width={30} height={30} />
+      <img src="/images/cmm-logo.webp" alt="" width={26} height={26} />
       <span>Powered by Curious Monkey Media</span>
     </a>
   );

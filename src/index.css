@@ -376,19 +376,15 @@
   mask-composite: intersect;
 }
 
-/* Floating Curious Monkey Media badge */
+/* Floating Curious Monkey Media badge: small monkey circle, text only on hover */
 .cmm-float {
-  position: fixed; right: 18px; bottom: 18px; z-index: 40;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 13px 4px 5px; border-radius: 10px;
-  background: #92400E; color: #F5F1E8;
-  font-size: 0.8125rem; font-weight: 600; line-height: 1.2;
-  box-shadow: 0 4px 14px rgba(44, 24, 16, 0.18);
-  transition: color 200ms ease;
+  position: fixed; right: 12px; bottom: 12px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px; border-radius: 999px;
+  background: #92400E; color: #F5F1E8; opacity: 0.6;
+  font-size: 0.75rem; font-weight: 600; line-height: 1.2;
 }
-.cmm-float img { width: 30px; height: 30px; mix-blend-mode: screen; filter: contrast(1.45); } /* screen drops the icon's black square */
-.cmm-float:hover, .cmm-float:active { color: #F4D35E; }
-@media (max-width: 767px) {
-  .cmm-float { right: 12px; bottom: 12px; padding: 3px 10px 3px 4px; font-size: 0.75rem; gap: 6px; }
-  .cmm-float img { width: 26px; height: 26px; }
-}
+.cmm-float img { width: 26px; height: 26px; mix-blend-mode: screen; filter: contrast(1.45); } /* screen drops the icon's black square */
+.cmm-float span { display: none; }
+.cmm-float:hover, .cmm-float:focus-visible { opacity: 1; padding-right: 11px; }
+.cmm-float:hover span, .cmm-float:focus-visible span { display: inline; }
