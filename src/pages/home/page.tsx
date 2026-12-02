@@ -65,7 +65,7 @@ const Home = () => {
                   alt="Portrait of author Patricia Goldstucker"
                   width={692}
                   height={1200}
-                  className="hero-photo h-full w-full origin-top translate-x-[2%] scale-[1.14] object-cover object-top"
+                  className="hero-photo h-full w-full origin-top translate-x-[4.5%] scale-[1.16] object-cover object-top"
                   fetchPriority="high"
                 />
               </div>
